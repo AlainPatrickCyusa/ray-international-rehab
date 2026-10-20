@@ -14,16 +14,261 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      intake_submissions: {
+        Row: {
+          address: string | null
+          admin_notes: string | null
+          appointment_at: string | null
+          consent: boolean
+          contact_method: string | null
+          created_at: string
+          date_of_birth: string | null
+          diagnosis: string | null
+          email: string | null
+          emergency_name: string | null
+          emergency_phone: string | null
+          emergency_relationship: string | null
+          full_name: string
+          gender: string | null
+          guardian_email: string | null
+          guardian_name: string | null
+          guardian_phone: string | null
+          guardian_relationship: string | null
+          id: string
+          location_format: string | null
+          main_reason: string
+          phone: string
+          preferred_name: string | null
+          preferred_times: string | null
+          referral_source: string | null
+          school_workplace: string | null
+          signature_name: string | null
+          status: string
+          support_areas: string[]
+        }
+        Insert: {
+          address?: string | null
+          admin_notes?: string | null
+          appointment_at?: string | null
+          consent?: boolean
+          contact_method?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          diagnosis?: string | null
+          email?: string | null
+          emergency_name?: string | null
+          emergency_phone?: string | null
+          emergency_relationship?: string | null
+          full_name: string
+          gender?: string | null
+          guardian_email?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
+          guardian_relationship?: string | null
+          id?: string
+          location_format?: string | null
+          main_reason: string
+          phone: string
+          preferred_name?: string | null
+          preferred_times?: string | null
+          referral_source?: string | null
+          school_workplace?: string | null
+          signature_name?: string | null
+          status?: string
+          support_areas?: string[]
+        }
+        Update: {
+          address?: string | null
+          admin_notes?: string | null
+          appointment_at?: string | null
+          consent?: boolean
+          contact_method?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          diagnosis?: string | null
+          email?: string | null
+          emergency_name?: string | null
+          emergency_phone?: string | null
+          emergency_relationship?: string | null
+          full_name?: string
+          gender?: string | null
+          guardian_email?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
+          guardian_relationship?: string | null
+          id?: string
+          location_format?: string | null
+          main_reason?: string
+          phone?: string
+          preferred_name?: string | null
+          preferred_times?: string | null
+          referral_source?: string | null
+          school_workplace?: string | null
+          signature_name?: string | null
+          status?: string
+          support_areas?: string[]
+        }
+        Relationships: []
+      }
+      patients: {
+        Row: {
+          address: string | null
+          created_at: string
+          created_by: string
+          date_of_birth: string | null
+          diagnosis: string | null
+          full_name: string
+          gender: string | null
+          guardian_name: string | null
+          guardian_phone: string | null
+          id: string
+          notes: string | null
+          phone: string | null
+          services: string[]
+          status: string
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          created_by?: string
+          date_of_birth?: string | null
+          diagnosis?: string | null
+          full_name: string
+          gender?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          services?: string[]
+          status?: string
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          created_by?: string
+          date_of_birth?: string | null
+          diagnosis?: string | null
+          full_name?: string
+          gender?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          services?: string[]
+          status?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          job_title: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          job_title?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          job_title?: string | null
+        }
+        Relationships: []
+      }
+      reports: {
+        Row: {
+          admin_feedback: string | null
+          author_id: string
+          content: string
+          created_at: string
+          id: string
+          patient_id: string | null
+          priority: string
+          report_type: string
+          reviewed_at: string | null
+          status: string
+          title: string
+        }
+        Insert: {
+          admin_feedback?: string | null
+          author_id?: string
+          content: string
+          created_at?: string
+          id?: string
+          patient_id?: string | null
+          priority?: string
+          report_type: string
+          reviewed_at?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          admin_feedback?: string | null
+          author_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          patient_id?: string | null
+          priority?: string
+          report_type?: string
+          reviewed_at?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_team: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "staff"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +395,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "staff"],
+    },
   },
 } as const
