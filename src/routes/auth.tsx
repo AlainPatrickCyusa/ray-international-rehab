@@ -1,0 +1,109 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
+import { SiteHeader } from "@/components/site-header";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title: "Staff Login | SM-International Rehabilitation Clinic" },
+      { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
+      { property: "og:title", content: "Staff Login" },
+      { property: "og:description", content: "Secure staff portal sign in." },
+    ],
+  }),
+  component: AuthPage,
+});
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: "/portal" }); });
+    const { data } = supabase.auth.onAuthStateChange((e, s) => { if (e === "SIGNED_IN" && s) navigate({ to: "/portal" }); });
+    return () => data.subscription.unsubscribe();
+  }, [navigate]);
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email") ?? "").trim();
+    const password = String(fd.get("password") ?? "");
+    setBusy(true);
+    try {
+      if (mode === "signin") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      } else if (mode === "signup") {
+        const full_name = String(fd.get("full_name") ?? "").trim().slice(0, 150);
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/portal", data: { full_name } } });
+        if (error) throw error;
+        toast.success("Check your email to confirm your account. An admin will then grant you access.");
+        setMode("signin");
+      } else {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+        if (error) throw error;
+        toast.success("Password reset link sent to your email.");
+        setMode("signin");
+      }
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const google = async () => {
+    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
+    if (r.error) toast.error(String(r.error.message ?? r.error));
+  };
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="flex min-h-[calc(100vh-5rem)] items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md rounded-2xl border bg-card p-8 shadow-soft">
+          <h1 className="text-2xl font-bold text-primary">
+            {mode === "signin" ? "Staff sign in" : mode === "signup" ? "Create staff account" : "Reset password"}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">For doctors, therapists and administrators of the clinic.</p>
+          <form onSubmit={submit} className="mt-6 space-y-4">
+            {mode === "signup" && (
+              <div className="space-y-1.5"><Label htmlFor="full_name">Full name</Label><Input id="full_name" name="full_name" required /></div>
+            )}
+            <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" required /></div>
+            {mode !== "forgot" && (
+              <div className="space-y-1.5"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" minLength={6} required /></div>
+            )}
+            <Button type="submit" className="w-full" disabled={busy}>
+              {busy ? "Please wait…" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
+            </Button>
+          </form>
+          {mode !== "forgot" && (
+            <>
+              <div className="my-4 text-center text-xs text-muted-foreground">or</div>
+              <Button variant="outline" className="w-full" onClick={google}>Continue with Google</Button>
+            </>
+          )}
+          <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
+            {mode === "signin" ? (
+              <>
+                <button className="text-primary hover:underline" onClick={() => setMode("signup")}>Create an account</button>
+                <button className="text-muted-foreground hover:underline" onClick={() => setMode("forgot")}>Forgot password?</button>
+              </>
+            ) : (
+              <button className="text-primary hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
+            )}
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}
