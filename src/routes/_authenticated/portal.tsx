@@ -1,0 +1,74 @@
+import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
+import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock } from "lucide-react";
+import logo from "@/assets/sm-logo.png.asset.json";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
+import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
+
+export const Route = createFileRoute("/_authenticated/portal")({
+  head: () => ({
+    meta: [
+      { title: "Staff Portal | SM-International Rehab" },
+      { name: "description", content: "Patient records, clinical reports and administration." },
+      { property: "og:title", content: "Staff Portal" },
+      { property: "og:description", content: "Clinic staff workspace." },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: PortalLayout,
+});
+
+function PortalLayout() {
+  const { user, isAdmin, isTeam, loading } = useAuth();
+  const navigate = useNavigate();
+  const signOut = async () => { await supabase.auth.signOut(); navigate({ to: "/" }); };
+
+  const links = [
+    { to: "/portal", label: "Overview", icon: LayoutDashboard, exact: true },
+    { to: "/portal/patients", label: "Patients", icon: Users },
+    { to: "/portal/reports", label: "My reports", icon: FileText },
+    ...(isAdmin ? [{ to: "/portal/admin", label: "Admin center", icon: ShieldCheck }] : []),
+  ] as const;
+
+  return (
+    <div className="min-h-screen bg-muted/40 lg:grid lg:grid-cols-[260px_1fr]">
+      <aside className="border-b bg-sidebar lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between p-4">
+          <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="SM Rehab" className="h-10" /></Link>
+          <ThemeToggle />
+        </div>
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col">
+          {isTeam && links.map((l) => (
+            <Link key={l.to} to={l.to} activeOptions={{ exact: "exact" in l }}
+              className="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/75 hover:bg-sidebar-accent"
+              activeProps={{ className: "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary" }}>
+              <l.icon className="h-4 w-4" /> {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden p-4 lg:absolute lg:bottom-0 lg:block lg:w-full">
+          <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+          <p className="text-xs font-semibold text-brand-green">{isAdmin ? "Administrator" : isTeam ? "Clinical staff" : "Pending access"}</p>
+          <Button variant="outline" size="sm" className="mt-3 w-full" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />Sign out</Button>
+        </div>
+      </aside>
+      <main className="p-4 sm:p-8">
+        <div className="mb-4 flex justify-end lg:hidden"><Button variant="outline" size="sm" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />Sign out</Button></div>
+        {loading ? (
+          <p className="text-muted-foreground">Loading…</p>
+        ) : isTeam ? (
+          <Outlet />
+        ) : (
+          <div className="mx-auto mt-20 max-w-lg rounded-2xl border bg-card p-10 text-center">
+            <Clock className="mx-auto h-12 w-12 text-brand-green" />
+            <h1 className="mt-4 text-2xl font-bold">Awaiting approval</h1>
+            <p className="mt-2 text-muted-foreground">Your account ({user?.email}) has been created. An administrator must grant you staff access before you can view patients and submit reports.</p>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export { ClipboardList };
