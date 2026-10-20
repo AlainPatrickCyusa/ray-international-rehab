@@ -42,13 +42,13 @@ function PatientsPage() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const parsed = schema.safeParse(Object.fromEntries(fd.entries()));
-    if (!parsed.success) return toast.error(parsed.error.issues[0].message);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Invalid input"); return; }
     const services = fd.getAll("services").map(String);
     const status = String(fd.get("status") || "active");
     const res = editing
       ? await supabase.from("patients").update({ ...parsed.data, services, status }).eq("id", editing.id)
       : await supabase.from("patients").insert({ ...parsed.data, services, status });
-    if (res.error) return toast.error(res.error.message);
+    if (res.error) { toast.error(res.error.message); return; }
     toast.success(editing ? "Patient updated" : "Patient recorded");
     setOpen(false); setEditing(null);
     qc.invalidateQueries({ queryKey: ["patients"] });
@@ -119,6 +119,6 @@ function PatientsPage() {
   );
 }
 
-function F({ label, name, d, type = "text", required }: { label: string; name: string; d?: string | null; type?: string; required?: boolean }) {
+function F({ label, name, d, type = "text", required }: { label: string; name: string; d?: string | null | undefined; type?: string; required?: boolean }) {
   return <div className="space-y-1.5"><Label htmlFor={name}>{label}</Label><Input id={name} name={name} type={type} defaultValue={d ?? ""} required={required} /></div>;
 }

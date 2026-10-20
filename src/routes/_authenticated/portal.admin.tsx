@@ -75,7 +75,7 @@ function ReportsInbox() {
 
   const review = async (id: string, status: string, admin_feedback: string) => {
     const { error } = await supabase.from("reports").update({ status, admin_feedback: admin_feedback || null, reviewed_at: new Date().toISOString() }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Report updated");
     qc.invalidateQueries({ queryKey: ["admin-reports"] });
   };
@@ -124,7 +124,7 @@ function Intakes() {
   });
   const update = async (id: string, patch: Partial<Tables<"intake_submissions">>) => {
     const { error } = await supabase.from("intake_submissions").update(patch).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Saved");
     qc.invalidateQueries({ queryKey: ["admin-intakes"] });
   };
@@ -134,7 +134,7 @@ function Intakes() {
       guardian_name: i.guardian_name, guardian_phone: i.guardian_phone, diagnosis: i.diagnosis,
       services: i.support_areas, notes: `From intake: ${i.main_reason}`,
     });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await update(i.id, { status: "converted" });
     toast.success("Patient record created");
   };
@@ -192,7 +192,7 @@ function Staff() {
     const res = has(uid, role)
       ? await supabase.from("user_roles").delete().eq("user_id", uid).eq("role", role)
       : await supabase.from("user_roles").insert({ user_id: uid, role });
-    if (res.error) return toast.error(res.error.message);
+    if (res.error) { toast.error(res.error.message); return; }
     qc.invalidateQueries({ queryKey: ["all-roles"] });
   };
   return (

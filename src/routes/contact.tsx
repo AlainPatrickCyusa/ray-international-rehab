@@ -94,10 +94,10 @@ function ContactPage() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const raw: Record<string, unknown> = Object.fromEntries(fd.entries());
-    raw.consent = fd.get("consent") === "on";
+    raw["consent"] = fd.get("consent") === "on";
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
-      toast.error(parsed.error.issues[0].message);
+      toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
       return;
     }
     const support_areas = fd.getAll("support_areas").map(String).slice(0, 20);

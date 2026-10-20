@@ -45,9 +45,9 @@ function ReportsPage() {
     e.preventDefault();
     const form = e.currentTarget;
     const parsed = schema.safeParse(Object.fromEntries(new FormData(form).entries()));
-    if (!parsed.success) return toast.error(parsed.error.issues[0].message);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Invalid input"); return; }
     const { error } = await supabase.from("reports").insert(parsed.data);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Report sent to the administrator");
     form.reset();
     qc.invalidateQueries({ queryKey: ["my-reports"] });
