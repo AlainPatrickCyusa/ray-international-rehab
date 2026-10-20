@@ -1,24 +1,106 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, HeartHandshake, Award, Handshake, Sparkles, Phone } from "lucide-react";
+import founder from "@/assets/founder.jpg.asset.json";
+import { Button } from "@/components/ui/button";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { CLINIC, SERVICES } from "@/lib/clinic";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "SM-International Rehabilitation Clinic | Kigali, Rwanda" },
+      { name: "description", content: "Occupational therapy, speech therapy, physiotherapy, psychology and special needs education in Kigali." },
+      { property: "og:title", content: "SM-International Rehabilitation Clinic" },
+      { property: "og:description", content: "Restoring Abilities. Inspiring Lives. Building Futures." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const VALUES = [
+  { icon: HeartHandshake, title: "Compassionate", text: "We care deeply about every life." },
+  { icon: Award, title: "Expert", text: "Evidence-based therapies delivered with excellence." },
+  { icon: Handshake, title: "Collaborative", text: "Working together for meaningful outcomes." },
+  { icon: Sparkles, title: "Empowering", text: "Equipping individuals to reach their full potential." },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <SiteHeader />
+      <main>
+        <section className="relative overflow-hidden">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-2 lg:py-24">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">
+                Kigali, Rwanda · Children, adults & families
+              </span>
+              <h1 className="mt-6 text-4xl font-extrabold leading-tight text-primary sm:text-5xl lg:text-6xl">
+                Restoring abilities. <span className="text-brand-green">Inspiring lives.</span> Building futures.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+                Multidisciplinary rehabilitation, therapy, special needs education and mental health support — delivered with
+                compassion, in clinic, at home, at school or online.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg"><Link to="/contact">Book an appointment <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+                <Button asChild size="lg" variant="outline"><a href={`tel:${CLINIC.phoneRaw}`}><Phone className="mr-1 h-4 w-4" /> {CLINIC.phone}</a></Button>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="absolute -inset-4 rounded-[2rem] bg-brand-gradient opacity-90 rotate-2" />
+              <img src={founder.url} alt={`${CLINIC.founder}, founder`} className="relative aspect-[4/4.3] w-full rounded-[1.75rem] object-cover shadow-soft" />
+              <div className="absolute -bottom-6 left-6 rounded-xl bg-card p-4 shadow-soft">
+                <p className="font-display font-bold">{CLINIC.founder}</p>
+                <p className="text-sm text-muted-foreground">{CLINIC.founderTitle}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-12">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map((v) => (
+              <div key={v.title} className="rounded-2xl border bg-card p-6">
+                <v.icon className="h-9 w-9 text-brand-green" />
+                <h3 className="mt-4 text-lg font-bold text-primary">{v.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{v.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-semibold text-brand-green">What we do</p>
+              <h2 className="mt-2 text-3xl font-bold text-primary sm:text-4xl">Our services</h2>
+            </div>
+            <Button asChild variant="outline"><Link to="/services">View all services</Link></Button>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.slice(0, 6).map((s) => (
+              <Link key={s.slug} to="/services" hash={s.slug} className="group rounded-2xl border bg-card p-6 transition hover:-translate-y-1 hover:shadow-soft">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                  <s.icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.summary}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4">
+          <div className="rounded-3xl bg-brand-gradient p-10 text-primary-foreground dark:text-foreground md:p-14">
+            <h2 className="text-3xl font-bold">Ready to take the first step?</h2>
+            <p className="mt-3 max-w-2xl opacity-90">Fill in our contact & intake form online. Our team reviews every request and will reach out using your preferred contact method.</p>
+            <Button asChild size="lg" variant="secondary" className="mt-6"><Link to="/contact">Start intake form</Link></Button>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
