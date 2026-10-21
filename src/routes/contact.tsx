@@ -22,6 +22,13 @@ export const Route = createFileRoute("/contact")({
     ],
   }),
   component: ContactPage,
+  errorComponent: ({ reset }) => (
+    <main className="mx-auto max-w-xl px-4 py-24 text-center">
+      <h1 className="text-2xl font-bold text-primary">The booking page didn't load</h1>
+      <p className="mt-2 text-muted-foreground">Please try again, or call us at {CLINIC.phone}.</p>
+      <Button className="mt-6" onClick={() => { reset(); window.location.reload(); }}>Try again</Button>
+    </main>
+  ),
 });
 
 const s = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : null));
