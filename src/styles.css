@@ -146,3 +146,27 @@
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }
+
+@keyframes liquid-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) rotate(0deg) scale(1); }
+  33% { border-radius: 63% 37% 41% 59% / 58% 36% 64% 42%; transform: translate(4%, -6%) rotate(60deg) scale(1.08); }
+  66% { border-radius: 37% 63% 55% 45% / 35% 62% 38% 65%; transform: translate(-5%, 4%) rotate(120deg) scale(0.95); }
+}
+@keyframes liquid-frame {
+  0%, 100% { border-radius: 2rem 3rem 2.5rem 4rem / 3rem 2rem 4rem 2.5rem; }
+  50% { border-radius: 4rem 2rem 3.5rem 2rem / 2rem 4rem 2rem 3.5rem; }
+}
+@keyframes liquid-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes liquid-rise { from { opacity: 0; transform: translateY(24px) scale(0.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+@utility liquid-blob { animation: liquid-morph 18s ease-in-out infinite; filter: blur(48px); }
+@utility liquid-frame { animation: liquid-frame 9s ease-in-out infinite; }
+@utility liquid-wave { animation: liquid-wave 14s linear infinite; }
+@utility liquid-rise { animation: liquid-rise 0.9s cubic-bezier(.2,.8,.2,1) both; }
+@utility liquid-hover {
+  transition: border-radius .6s cubic-bezier(.2,.8,.2,1), transform .4s, box-shadow .4s;
+  &:hover { border-radius: 2.5rem 1rem 2.5rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-blob, .liquid-frame, .liquid-wave, .liquid-rise { animation: none; }
+}
