@@ -46,10 +46,12 @@ function AdminPage() {
           <TabsTrigger value="reports">Reports inbox</TabsTrigger>
           <TabsTrigger value="intakes">Intake requests</TabsTrigger>
           <TabsTrigger value="staff">Staff & roles</TabsTrigger>
+          <TabsTrigger value="alerts">Email alerts</TabsTrigger>
         </TabsList>
         <TabsContent value="reports"><ReportsInbox /></TabsContent>
         <TabsContent value="intakes"><Intakes /></TabsContent>
         <TabsContent value="staff"><Staff /></TabsContent>
+        <TabsContent value="alerts"><AlertSettings /></TabsContent>
       </Tabs>
     </div>
   );
@@ -211,6 +213,40 @@ function Staff() {
         </tbody>
       </table>
       <p className="p-3 text-xs text-muted-foreground">New staff sign up on the Staff login page, then appear here for approval.</p>
+    </div>
+  );
+}
+
+function AlertSettings() {
+  const qc = useQueryClient();
+  const { data } = useQuery({
+    queryKey: ["alert-settings"],
+    queryFn: async () => (await supabase.from("alert_settings").select("*").eq("id", 1).maybeSingle()).data,
+  });
+  const [form, setForm] = useState({ alerts_enabled: true, alert_email: "", alert_on_reports: true, alert_on_intakes: true });
+  useEffect(() => {
+    if (data) setForm({ alerts_enabled: data.alerts_enabled, alert_email: data.alert_email ?? "", alert_on_reports: data.alert_on_reports, alert_on_intakes: data.alert_on_intakes });
+  }, [data]);
+  const save = async () => {
+    const email = form.alert_email.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast.error("Enter a valid email address"); return; }
+    const { error } = await supabase.from("alert_settings").upsert({ id: 1, ...form, alert_email: email || null, updated_at: new Date().toISOString() });
+    if (error) { toast.error(error.message); return; }
+    toast.success("Alert settings saved");
+    qc.invalidateQueries({ queryKey: ["alert-settings"] });
+  };
+  const box = (k: "alerts_enabled" | "alert_on_reports" | "alert_on_intakes", label: string) => (
+    <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.checked })} />{label}</label>
+  );
+  return (
+    <div className="mt-4 max-w-xl space-y-4 rounded-2xl border bg-card p-6">
+      <p className="text-sm text-muted-foreground">Choose where new report and booking alerts are sent. Emails start once the clinic's sending domain is verified.</p>
+      {box("alerts_enabled", "Send email alerts")}
+      <div className="space-y-1.5"><label className="text-sm font-medium" htmlFor="alert_email">Alert email address</label>
+        <Input id="alert_email" type="email" value={form.alert_email} onChange={(e) => setForm({ ...form, alert_email: e.target.value })} placeholder="admin@yourclinic.com" /></div>
+      {box("alert_on_reports", "Alert me when a doctor submits a report")}
+      {box("alert_on_intakes", "Alert me when a new booking form arrives")}
+      <Button onClick={save}>Save settings</Button>
     </div>
   );
 }

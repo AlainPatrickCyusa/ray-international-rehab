@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      alert_settings: {
+        Row: {
+          alert_email: string | null
+          alert_on_intakes: boolean
+          alert_on_reports: boolean
+          alerts_enabled: boolean
+          id: number
+          updated_at: string
+        }
+        Insert: {
+          alert_email?: string | null
+          alert_on_intakes?: boolean
+          alert_on_reports?: boolean
+          alerts_enabled?: boolean
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          alert_email?: string | null
+          alert_on_intakes?: boolean
+          alert_on_reports?: boolean
+          alerts_enabled?: boolean
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       intake_submissions: {
         Row: {
           address: string | null
