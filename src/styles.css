@@ -170,3 +170,28 @@
 @media (prefers-reduced-motion: reduce) {
   .liquid-blob, .liquid-frame, .liquid-wave, .liquid-rise { animation: none; }
 }
+
+/* Opening splash */
+@utility intro-surface { background-color: oklch(0.99 0.004 250); }
+@keyframes liquid-intro-logo {
+  0% { opacity: 0; transform: scale(0.6) translateY(28px); filter: blur(10px); }
+  60% { opacity: 1; transform: scale(1.05) translateY(0); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes liquid-intro-ring {
+  0% { transform: scale(0.25); opacity: 0; }
+  40% { opacity: 0.85; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes liquid-intro-text {
+  from { opacity: 0; transform: translateY(14px); letter-spacing: 0.3em; }
+  to { opacity: 1; transform: none; letter-spacing: 0.08em; }
+}
+@keyframes liquid-intro-exit { to { opacity: 0; visibility: hidden; } }
+@utility liquid-intro-logo { animation: liquid-intro-logo 0.9s cubic-bezier(.2,.8,.2,1) both; }
+@utility liquid-intro-ring { animation: liquid-intro-ring 1.4s cubic-bezier(.2,.8,.2,1) infinite; }
+@utility liquid-intro-text { animation: liquid-intro-text 0.8s cubic-bezier(.2,.8,.2,1) 0.5s both; }
+@utility liquid-intro-exit { animation: liquid-intro-exit 0.55s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .liquid-intro-logo, .liquid-intro-ring, .liquid-intro-text, .liquid-intro-exit { animation: none; }
+}
