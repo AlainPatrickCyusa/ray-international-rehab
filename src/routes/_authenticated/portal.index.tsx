@@ -6,6 +6,11 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/portal/")({
+  head: () => ({ meta: [
+    { title: "Clinic overview | SM-International Rehab" }, { name: "description", content: "Private clinic activity and staff workspace." },
+    { property: "og:title", content: "Clinic overview | SM-International Rehab" }, { property: "og:description", content: "Patient records and clinical reports overview." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
+  ] }),
   component: Overview,
 });
 
@@ -48,6 +53,7 @@ function Overview() {
         ))}
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
+        <Button asChild variant="outline"><Link to="/portal/profile">Complete my identity</Link></Button>
         <Button asChild><Link to="/portal/patients">Record a patient</Link></Button>
         <Button asChild variant="outline"><Link to="/portal/reports">Write a report</Link></Button>
         {isAdmin && <Button asChild variant="secondary"><Link to="/portal/admin">Open admin center</Link></Button>}

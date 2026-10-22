@@ -15,6 +15,7 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
       { property: "og:title", content: "Staff Login" },
       { property: "og:description", content: "Secure staff portal sign in." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
@@ -43,7 +44,7 @@ function AuthPage() {
         if (error) throw error;
       } else if (mode === "signup") {
         const full_name = String(fd.get("full_name") ?? "").trim().slice(0, 150);
-        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/portal", data: { full_name } } });
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/auth", data: { full_name } } });
         if (error) throw error;
         toast.success("Check your email to confirm your account. An admin will then grant you access.");
         setMode("signin");
