@@ -19,6 +19,7 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Complete our online contact and intake form to request rehabilitation services in Kigali." },
       { property: "og:title", content: "Contact & Intake Form" },
       { property: "og:description", content: "Request an appointment with SM-International Rehabilitation Clinic." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ContactPage,

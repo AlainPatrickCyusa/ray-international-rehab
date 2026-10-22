@@ -13,6 +13,7 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Our vision, mission and founder Mr. Samuel MBYAYINGABO, Senior Occupational Therapist." },
       { property: "og:title", content: "About SM-International Rehabilitation Clinic" },
       { property: "og:description", content: "Meet our founder and learn about our mission in Rwanda." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: About,
