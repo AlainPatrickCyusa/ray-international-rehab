@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound } from "lucide-react";
 import logo from "@/assets/sm-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/portal")({
 function PortalLayout() {
   const { user, isAdmin, isTeam, loading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const signOut = async () => { await supabase.auth.signOut(); navigate({ to: "/" }); };
 
   const links = [
@@ -59,7 +60,7 @@ function PortalLayout() {
         <div className="mb-4 flex justify-end lg:hidden"><Button variant="outline" size="sm" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />Sign out</Button></div>
         {loading ? (
           <p className="text-muted-foreground">Loading…</p>
-        ) : isTeam || window.location.pathname === "/portal/profile" ? (
+        ) : isTeam || location.pathname === "/portal/profile" ? (
           <Outlet />
         ) : (
           <div className="mx-auto mt-20 max-w-lg rounded-2xl border bg-card p-10 text-center">
