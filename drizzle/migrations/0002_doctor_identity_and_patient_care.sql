@@ -1,0 +1,5 @@
+ALTER TABLE public.profiles ADD COLUMN specialty text, ADD COLUMN license_number text, ADD COLUMN phone text, ADD COLUMN qualifications text;
+ALTER TABLE public.patients ADD COLUMN symptoms text, ADD COLUMN medical_history text, ADD COLUMN allergies text, ADD COLUMN medications text, ADD COLUMN assessment text, ADD COLUMN treatment_plan text, ADD COLUMN treatment_goals text, ADD COLUMN follow_up_date date, ADD COLUMN emergency_contact text;
+CREATE POLICY "team reads patient documents" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'patient-documents' AND public.is_team(auth.uid()));
+CREATE POLICY "team uploads patient documents" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'patient-documents' AND public.is_team(auth.uid()) AND EXISTS (SELECT 1 FROM public.patients WHERE id::text = (storage.foldername(name))[1]));
+CREATE POLICY "admin deletes patient documents" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'patient-documents' AND public.has_role(auth.uid(), 'admin'));

@@ -12,6 +12,11 @@ import { Input } from "@/components/ui/input";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/portal/admin")({
+  head: () => ({ meta: [
+    { title: "Administration | SM-International Rehab" }, { name: "description", content: "Private clinic reports, staff identities and alert preferences." },
+    { property: "og:title", content: "Administration | SM-International Rehab" }, { property: "og:description", content: "Clinic administrator workspace." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
+  ] }),
   component: AdminPage,
 });
 
@@ -200,12 +205,13 @@ function Staff() {
   return (
     <div className="mt-4 overflow-x-auto rounded-2xl border bg-card">
       <table className="w-full text-sm">
-        <thead className="bg-muted text-left"><tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Staff</th><th className="p-3">Admin</th></tr></thead>
+        <thead className="bg-muted text-left"><tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Clinical identity</th><th className="p-3">Staff</th><th className="p-3">Admin</th></tr></thead>
         <tbody>
           {profiles.map((p) => (
             <tr key={p.id} className="border-t">
               <td className="p-3">{p.full_name || "—"}</td>
               <td className="p-3">{p.email}</td>
+              <td className="p-3"><p>{[p.job_title, p.specialty].filter(Boolean).join(" · ") || "Not completed"}</p><p className="text-xs text-muted-foreground">{p.license_number}</p><p className="max-w-sm whitespace-pre-wrap text-xs">{p.qualifications}</p></td>
               <td className="p-3"><input type="checkbox" checked={has(p.id, "staff")} onChange={() => toggle(p.id, "staff")} /></td>
               <td className="p-3"><input type="checkbox" checked={has(p.id, "admin")} disabled={p.id === user?.id} onChange={() => toggle(p.id, "admin")} /></td>
             </tr>

@@ -13,6 +13,7 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: "Choose a new password for your staff account." },
       { property: "og:title", content: "Set new password" },
       { property: "og:description", content: "Reset your staff portal password." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ResetPassword,

@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Doctor identity is editable independently of team approval; clinical records and private patient documents require team access enforced by database policies.
+- Medical uploads use a private patient-documents bucket with patient-ID folders and temporary signed download links; never expose public patient document URLs.

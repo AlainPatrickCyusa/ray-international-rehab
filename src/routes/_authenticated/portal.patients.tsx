@@ -3,7 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Plus, Search } from "lucide-react";
-import { z } from "zod";
+import { useServerFn } from "@tanstack/react-start";
+import { patientSchema } from "@/lib/care-schema";
+import { savePatient } from "@/lib/care.functions";
+import { PatientDocuments } from "@/components/patient-documents";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,25 +18,30 @@ import { SERVICES } from "@/lib/clinic";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/portal/patients")({
+  head: () => ({ meta: [
+    { title: "Patient care records | SM-International Rehab" },
+    { name: "description", content: "Private patient diagnoses, treatments and medical documents." },
+    { property: "og:title", content: "Patient care records | SM-International Rehab" },
+    { property: "og:description", content: "Secure clinic patient care workspace." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
+  ] }),
   component: PatientsPage,
-});
-
-const opt = (n: number) => z.string().trim().max(n).transform((v) => v || null);
-const schema = z.object({
-  full_name: z.string().trim().min(2, "Name required").max(150),
-  date_of_birth: z.string().transform((v) => v || null),
-  gender: opt(40), phone: opt(40), guardian_name: opt(150), guardian_phone: opt(40),
-  address: opt(250), diagnosis: opt(2000), notes: opt(5000),
 });
 
 function PatientsPage() {
   const qc = useQueryClient();
+  const persist = useServerFn(savePatient);
+  const [saving, setSaving] = useState(false);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Tables<"patients"> | null>(null);
   const [q, setQ] = useState("");
   const { data: patients = [] } = useQuery({
     queryKey: ["patients"],
-    queryFn: async () => (await supabase.from("patients").select("*").order("created_at", { ascending: false })).data ?? [],
+    queryFn: async () => {
+      const result = await supabase.from("patients").select("*").order("created_at", { ascending: false });
+      if (result.error) throw result.error;
+      return result.data;
+    },
   });
 
   const filtered = patients.filter((p) => p.full_name.toLowerCase().includes(q.toLowerCase()));
@@ -41,17 +49,16 @@ function PatientsPage() {
   const save = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const parsed = schema.safeParse(Object.fromEntries(fd.entries()));
+    const parsed = patientSchema.safeParse({ ...Object.fromEntries(fd.entries()), services: fd.getAll("services").map(String) });
     if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Invalid input"); return; }
-    const services = fd.getAll("services").map(String);
-    const status = String(fd.get("status") || "active");
-    const res = editing
-      ? await supabase.from("patients").update({ ...parsed.data, services, status }).eq("id", editing.id)
-      : await supabase.from("patients").insert({ ...parsed.data, services, status });
-    if (res.error) { toast.error(res.error.message); return; }
-    toast.success(editing ? "Patient updated" : "Patient recorded");
-    setOpen(false); setEditing(null);
-    qc.invalidateQueries({ queryKey: ["patients"] });
+    setSaving(true);
+    try {
+      const record = await persist({ data: { id: editing?.id ?? null, patient: parsed.data } });
+      toast.success(editing ? "Patient updated" : "Patient recorded");
+      setEditing(record);
+      await qc.invalidateQueries({ queryKey: ["patients"] });
+    } catch (err) { toast.error(err instanceof Error ? err.message : "Unable to save patient"); }
+    finally { setSaving(false); }
   };
 
   return (
@@ -94,6 +101,13 @@ function PatientsPage() {
             <F label="Guardian phone" name="guardian_phone" d={editing?.guardian_phone} />
             <div className="sm:col-span-2"><F label="Address" name="address" d={editing?.address} /></div>
             <div className="sm:col-span-2 space-y-1.5"><Label>Diagnosis / medical info</Label><Textarea name="diagnosis" defaultValue={editing?.diagnosis ?? ""} rows={2} /></div>
+            {([
+              ["symptoms", "Current symptoms / concerns"], ["medical_history", "Medical and developmental history"],
+              ["allergies", "Allergies"], ["medications", "Current medications and dosage"],
+              ["assessment", "Clinical assessment"], ["treatment_plan", "Treatment plan and interventions"],
+              ["treatment_goals", "Treatment goals and progress"], ["emergency_contact", "Emergency contact and phone"],
+            ] as const).map(([name, label]) => <div key={name} className="space-y-1.5 sm:col-span-2"><Label htmlFor={name}>{label}</Label><Textarea id={name} name={name} rows={3} defaultValue={editing?.[name] ?? ""} maxLength={name === "emergency_contact" ? 500 : name === "allergies" || name === "medications" ? 2000 : 5000} /></div>)}
+            <F label="Follow-up date" name="follow_up_date" type="date" d={editing?.follow_up_date} />
             <fieldset className="sm:col-span-2">
               <legend className="mb-2 text-sm font-medium">Services</legend>
               <div className="flex flex-wrap gap-2">
@@ -111,8 +125,9 @@ function PatientsPage() {
                 <option value="active">active</option><option value="on hold">on hold</option><option value="discharged">discharged</option>
               </select>
             </div>
-            <div className="flex items-end justify-end sm:col-span-1"><Button type="submit">Save</Button></div>
+            <div className="flex items-end justify-end sm:col-span-1"><Button type="submit" disabled={saving}>{saving ? "Saving…" : "Save"}</Button></div>
           </form>
+          {editing && <PatientDocuments patientId={editing.id} />}
         </DialogContent>
       </Dialog>
     </div>

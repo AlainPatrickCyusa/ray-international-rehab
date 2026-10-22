@@ -13,6 +13,11 @@ import { Badge } from "@/components/ui/badge";
 import { REPORT_TYPES } from "@/lib/clinic";
 
 export const Route = createFileRoute("/_authenticated/portal/reports")({
+  head: () => ({ meta: [
+    { title: "Clinical reports | SM-International Rehab" }, { name: "description", content: "Submit private clinical reports for administrator review." },
+    { property: "og:title", content: "Clinical reports | SM-International Rehab" }, { property: "og:description", content: "Staff reports and administrator feedback." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
+  ] }),
   component: ReportsPage,
 });
 
@@ -38,7 +43,12 @@ function ReportsPage() {
   const { data: reports = [] } = useQuery({
     queryKey: ["my-reports", user?.id],
     enabled: !!user,
-    queryFn: async () => (await supabase.from("reports").select("*, patients(full_name)").eq("author_id", user!.id).order("created_at", { ascending: false })).data ?? [],
+    queryFn: async () => {
+      if (!user) return [];
+      const result = await supabase.from("reports").select("*, patients(full_name)").eq("author_id", user.id).order("created_at", { ascending: false });
+      if (result.error) throw result.error;
+      return result.data;
+    },
   });
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {

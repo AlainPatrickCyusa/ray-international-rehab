@@ -12,6 +12,7 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "Occupational, speech and physiotherapy, psychology, autism support, special needs education and teletherapy." },
       { property: "og:title", content: "Rehabilitation services in Kigali" },
       { property: "og:description", content: "Ten multidisciplinary programs for children, adults and families." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ServicesPage,

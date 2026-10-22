@@ -15,6 +15,13 @@
       "when": 1792594938977,
       "tag": "0001_alert_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792655851025,
+      "tag": "0002_doctor_identity_and_patient_care",
+      "breakpoints": true
     }
   ]
 }

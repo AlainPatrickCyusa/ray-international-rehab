@@ -13,6 +13,7 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Occupational therapy, speech therapy, physiotherapy, psychology and special needs education in Kigali." },
       { property: "og:title", content: "SM-International Rehabilitation Clinic" },
       { property: "og:description", content: "Restoring Abilities. Inspiring Lives. Building Futures." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

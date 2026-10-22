@@ -140,51 +140,78 @@ export type Database = {
       patients: {
         Row: {
           address: string | null
+          allergies: string | null
+          assessment: string | null
           created_at: string
           created_by: string
           date_of_birth: string | null
           diagnosis: string | null
+          emergency_contact: string | null
+          follow_up_date: string | null
           full_name: string
           gender: string | null
           guardian_name: string | null
           guardian_phone: string | null
           id: string
+          medical_history: string | null
+          medications: string | null
           notes: string | null
           phone: string | null
           services: string[]
           status: string
+          symptoms: string | null
+          treatment_goals: string | null
+          treatment_plan: string | null
         }
         Insert: {
           address?: string | null
+          allergies?: string | null
+          assessment?: string | null
           created_at?: string
           created_by?: string
           date_of_birth?: string | null
           diagnosis?: string | null
+          emergency_contact?: string | null
+          follow_up_date?: string | null
           full_name: string
           gender?: string | null
           guardian_name?: string | null
           guardian_phone?: string | null
           id?: string
+          medical_history?: string | null
+          medications?: string | null
           notes?: string | null
           phone?: string | null
           services?: string[]
           status?: string
+          symptoms?: string | null
+          treatment_goals?: string | null
+          treatment_plan?: string | null
         }
         Update: {
           address?: string | null
+          allergies?: string | null
+          assessment?: string | null
           created_at?: string
           created_by?: string
           date_of_birth?: string | null
           diagnosis?: string | null
+          emergency_contact?: string | null
+          follow_up_date?: string | null
           full_name?: string
           gender?: string | null
           guardian_name?: string | null
           guardian_phone?: string | null
           id?: string
+          medical_history?: string | null
+          medications?: string | null
           notes?: string | null
           phone?: string | null
           services?: string[]
           status?: string
+          symptoms?: string | null
+          treatment_goals?: string | null
+          treatment_plan?: string | null
         }
         Relationships: []
       }
@@ -195,6 +222,10 @@ export type Database = {
           full_name: string | null
           id: string
           job_title: string | null
+          license_number: string | null
+          phone: string | null
+          qualifications: string | null
+          specialty: string | null
         }
         Insert: {
           created_at?: string
@@ -202,6 +233,10 @@ export type Database = {
           full_name?: string | null
           id: string
           job_title?: string | null
+          license_number?: string | null
+          phone?: string | null
+          qualifications?: string | null
+          specialty?: string | null
         }
         Update: {
           created_at?: string
@@ -209,6 +244,10 @@ export type Database = {
           full_name?: string | null
           id?: string
           job_title?: string | null
+          license_number?: string | null
+          phone?: string | null
+          qualifications?: string | null
+          specialty?: string | null
         }
         Relationships: []
       }
