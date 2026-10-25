@@ -19,11 +19,10 @@ export function SiteFooter() {
           <Link to="/services" className="hover:underline">Our services</Link>
           <Link to="/about" className="hover:underline">About & founder</Link>
           <Link to="/contact" className="hover:underline">Book an appointment</Link>
-          <Link to="/auth" className="hover:underline">Staff login</Link>
         </div>
       </div>
       <div className="border-t border-current/15 py-4 text-center text-xs opacity-75">
-        © {new Date().getFullYear()} {CLINIC.name}. All rights reserved.
+        © {new Date().getFullYear()} {CLINIC.name}. All rights reserved.<Link to="/auth" aria-label="Team access" className="ml-1 opacity-40 hover:opacity-100">·</Link>
       </div>
     </footer>
   );

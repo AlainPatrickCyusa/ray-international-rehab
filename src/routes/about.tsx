@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Eye, Target, Users } from "lucide-react";
-import founder from "@/assets/founder.jpg.asset.json";
+import founderImg from "@/assets/founder-grey.jpg";
+const founder = { url: founderImg };
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
