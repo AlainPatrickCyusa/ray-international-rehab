@@ -11,7 +11,8 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Staff Login | SM-International Rehabilitation Clinic" },
+      { title: "Team Access | SM-International Rehabilitation Clinic" },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
       { property: "og:title", content: "Staff Login" },
       { property: "og:description", content: "Secure staff portal sign in." },

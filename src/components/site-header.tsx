@@ -33,9 +33,11 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild className="hidden sm:inline-flex">
-            <Link to={user ? "/portal" : "/auth"}>{user ? "Staff portal" : "Staff login"}</Link>
-          </Button>
+          {user && (
+            <Button asChild className="hidden sm:inline-flex">
+              <Link to="/portal">Staff portal</Link>
+            </Button>
+          )}
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X /> : <Menu />}
           </Button>
@@ -46,9 +48,9 @@ export function SiteHeader() {
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-medium">{n.label}</Link>
           ))}
-          <Link to={user ? "/portal" : "/auth"} onClick={() => setOpen(false)} className="py-2 font-medium text-primary">
-            {user ? "Staff portal" : "Staff login"}
-          </Link>
+          {user && (
+            <Link to="/portal" onClick={() => setOpen(false)} className="py-2 font-medium text-primary">Staff portal</Link>
+          )}
         </nav>
       )}
     </header>
