@@ -27,7 +27,7 @@ export const STATUS_VARIANT: Record<string, "default" | "secondary" | "destructi
 };
 
 type FormState = { report_type: string; priority: string; patient_id: string; title: string; content: string };
-const EMPTY: FormState = { report_type: REPORT_TYPES[0], priority: "normal", patient_id: "", title: "", content: "" };
+const EMPTY: FormState = { report_type: REPORT_TYPES[0] ?? "Progress note", priority: "normal", patient_id: "", title: "", content: "" };
 
 function ReportsPage() {
   const { user } = useAuth();
