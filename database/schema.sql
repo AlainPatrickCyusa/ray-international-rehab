@@ -176,5 +176,20 @@ ALTER TABLE public.patients ADD COLUMN symptoms text, ADD COLUMN medical_history
 CREATE POLICY "team reads patient documents" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'patient-documents' AND public.is_team(auth.uid()));
 CREATE POLICY "team uploads patient documents" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'patient-documents' AND public.is_team(auth.uid()) AND EXISTS (SELECT 1 FROM public.patients WHERE id::text = (storage.foldername(name))[1]));
 CREATE POLICY "admin deletes patient documents" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'patient-documents' AND public.has_role(auth.uid(), 'admin'));
+-- ===== drizzle/migrations/0003_report_drafts.sql =====
+DROP POLICY IF EXISTS "team submits reports" ON public.reports;
+CREATE POLICY "team submits reports" ON public.reports FOR INSERT TO authenticated
+  WITH CHECK (public.is_team(auth.uid()) AND author_id = auth.uid() AND status IN ('draft','submitted'));
+DROP POLICY IF EXISTS "author or admin reads reports" ON public.reports;
+CREATE POLICY "author or admin reads reports" ON public.reports FOR SELECT TO authenticated
+  USING (author_id = auth.uid() OR (public.has_role(auth.uid(),'admin') AND status <> 'draft'));
+DROP POLICY IF EXISTS "admin reviews reports" ON public.reports;
+CREATE POLICY "admin reviews reports" ON public.reports FOR UPDATE TO authenticated
+  USING (public.has_role(auth.uid(),'admin') AND status <> 'draft') WITH CHECK (status <> 'draft');
+CREATE POLICY "author edits own drafts" ON public.reports FOR UPDATE TO authenticated
+  USING (author_id = auth.uid() AND status = 'draft')
+  WITH CHECK (author_id = auth.uid() AND status IN ('draft','submitted') AND public.is_team(auth.uid()));
+CREATE POLICY "author deletes own drafts" ON public.reports FOR DELETE TO authenticated
+  USING (author_id = auth.uid() AND status = 'draft');
 -- ===== Private storage bucket for patient documents =====
 INSERT INTO storage.buckets (id, name, public) VALUES ('patient-documents','patient-documents', false) ON CONFLICT (id) DO NOTHING;
