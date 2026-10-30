@@ -96,7 +96,7 @@ function ReportsPage() {
             <div className="space-y-1.5">
               <Label>{t("Report type")}</Label>
               <select value={form.report_type} onChange={set("report_type")} className="h-9 w-full rounded-md border bg-background px-3 text-sm">
-                {REPORT_TYPES.map((t) => <option key={t(t)}>{t(t)}</option>)}
+                {REPORT_TYPES.map((type) => <option key={type} value={type}>{t(type)}</option>)}
               </select>
             </div>
             <div className="space-y-1.5">

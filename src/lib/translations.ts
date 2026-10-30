@@ -1002,5 +1002,465 @@ export const translations: Record<string, readonly [string, string]> = {
   "All rights reserved.": [
     "Tous droits réservés.",
     "Uburenganzira bwose burarinzwe."
+  ],
+  "Occupational Therapy": [
+    "Ergothérapie",
+    "Ubuvuzi bufasha mu mirimo ya buri munsi"
+  ],
+  "Speech & Language Therapy": [
+    "Orthophonie",
+    "Ubuvuzi bufasha mu kuvuga no gukoresha ururimi"
+  ],
+  "Special Needs Education": [
+    "Éducation spécialisée",
+    "Uburezi bwihariye"
+  ],
+  "Psychological Assessment & Counseling": [
+    "Évaluation psychologique et accompagnement",
+    "Isuzuma n'ubujyanama mu mitekerereze"
+  ],
+  "Autism & Depression Management": [
+    "Accompagnement de l’autisme et de la dépression",
+    "Gufasha abafite autism no kwiheba"
+  ],
+  "Physiotherapy": [
+    "Kinésithérapie",
+    "Ubuvuzi bw'imyitozo ngororamubiri"
+  ],
+  "Family Therapy & Parent Support": [
+    "Thérapie familiale et soutien aux parents",
+    "Ubujyanama ku miryango n'inkunga ku babyeyi"
+  ],
+  "Teletherapy": [
+    "Téléthérapie",
+    "Ubuvuzi hakoreshejwe ikoranabuhanga"
+  ],
+  "Language Intervention Programs": [
+    "Programmes de stimulation du langage",
+    "Gahunda zo guteza imbere ururimi"
+  ],
+  "Recreation & After-School": [
+    "Loisirs et activités après l’école",
+    "Imyidagaduro n'ibikorwa nyuma y'amasomo"
+  ],
+  "Building the skills for everyday independence at home, school and work.": [
+    "Développer les compétences pour l’autonomie à la maison, à l’école et au travail.",
+    "Guteza imbere ubushobozi bwo kwigenga mu rugo, ku ishuri no ku kazi."
+  ],
+  "Helping every person find their voice and communicate with confidence.": [
+    "Aider chacun à s’exprimer et à communiquer avec assurance.",
+    "Gufasha buri muntu kuvuga no gushyikirana yisanzuye."
+  ],
+  "Individualised learning support and inclusive education orientation.": [
+    "Accompagnement pédagogique individualisé et éducation inclusive.",
+    "Gufasha buri muntu kwiga hakurikijwe ibyo akeneye no guteza imbere uburezi budaheza."
+  ],
+  "Evaluations, counseling and trauma-informed mental health support.": [
+    "Évaluations, accompagnement et soutien psychologique tenant compte des traumatismes.",
+    "Isuzuma, ubujyanama n'inkunga ku buzima bwo mu mutwe byita ku ngaruka z'ihungabana."
+  ],
+  "Behavioural, social and emotional regulation programs for individuals and families.": [
+    "Soutien comportemental, social et émotionnel pour les personnes et les familles.",
+    "Gahunda zifasha umuntu n'umuryango mu myitwarire, imibanire n'imicungire y'amarangamutima."
+  ],
+  "Restoring movement, strength and comfort through physical rehabilitation.": [
+    "Restaurer la mobilité, la force et le confort par la réadaptation physique.",
+    "Kugarura ubushobozi bwo kugenda, imbaraga no kumererwa neza binyuze mu myitozo."
+  ],
+  "Family-centred care that equips caregivers to support progress at home.": [
+    "Accompagnement familial pour soutenir les progrès à domicile.",
+    "Gufasha umuryango kugira uruhare mu iterambere ry'umuntu mu rugo."
+  ],
+  "Professional therapy and consultation from wherever you are.": [
+    "Thérapie et consultations professionnelles où que vous soyez.",
+    "Kubona ubuvuzi n'ubujyanama bw'ababigize umwuga aho uri hose."
+  ],
+  "Early stimulation, literacy and bilingual language development.": [
+    "Stimulation précoce, lecture et développement bilingue du langage.",
+    "Gukangura ururimi hakiri kare, gusoma no kwandika no kwiga indimi ebyiri."
+  ],
+  "Inclusive play, sports, arts and homework support for students.": [
+    "Jeux, sports, arts et aide aux devoirs inclusifs.",
+    "Imikino, siporo, ubuhanzi n'inkunga mu mikoro bibereye abanyeshuri bose."
+  ],
+  "Fine motor development": [
+    "Développement de la motricité fine",
+    "Guteza imbere imikorere y'imikaya mito"
+  ],
+  "Gross motor coordination": [
+    "Coordination motrice globale",
+    "Guhuza imikorere y'imikaya minini"
+  ],
+  "Activities of Daily Living (ADLs)": [
+    "Activités de la vie quotidienne",
+    "Ibikorwa by'ubuzima bwa buri munsi"
+  ],
+  "Sensory integration": [
+    "Intégration sensorielle",
+    "Guhuza amakuru y'ibyiyumvo"
+  ],
+  "Handwriting and pre-writing skills": [
+    "Écriture et préparation à l’écriture",
+    "Kwandika no kwitegura kwandika"
+  ],
+  "Cognitive and executive functioning": [
+    "Fonctions cognitives et exécutives",
+    "Ubushobozi bwo gutekereza no gutegura ibikorwa"
+  ],
+  "School readiness interventions": [
+    "Préparation à la scolarisation",
+    "Gufasha kwitegura ishuri"
+  ],
+  "Adaptive skills training": [
+    "Apprentissage des capacités d’adaptation",
+    "Kwiga ubushobozi bwo kwiyubaka"
+  ],
+  "Speech assessment and intervention": [
+    "Évaluation et traitement de la parole",
+    "Isuzuma n'ubuvuzi bwo kuvuga"
+  ],
+  "Language development programs": [
+    "Programmes de développement du langage",
+    "Gahunda zo guteza imbere ururimi"
+  ],
+  "Communication skills training": [
+    "Apprentissage de la communication",
+    "Kwiga ubushobozi bwo gushyikirana"
+  ],
+  "Articulation therapy": [
+    "Thérapie de l’articulation",
+    "Ubuvuzi bwo kuvuga amajwi neza"
+  ],
+  "Fluency therapy": [
+    "Thérapie de la fluidité verbale",
+    "Ubuvuzi bwo kuvuga neza udategwa"
+  ],
+  "Social communication intervention": [
+    "Soutien à la communication sociale",
+    "Gufasha gushyikirana n'abandi"
+  ],
+  "Feeding and swallowing support": [
+    "Aide à l’alimentation et à la déglutition",
+    "Gufasha kurya no kumira"
+  ],
+  "Augmentative & Alternative Communication (AAC)": [
+    "Communication améliorée et alternative (CAA)",
+    "Uburyo bwunganira cyangwa busimbura kuvuga"
+  ],
+  "Individualized Education Support": [
+    "Soutien éducatif individualisé",
+    "Inkunga y'uburezi igenewe buri muntu"
+  ],
+  "Inclusive education orientation": [
+    "Orientation vers l’éducation inclusive",
+    "Ubujyanama mu burezi budaheza"
+  ],
+  "Academic support interventions": [
+    "Soutien scolaire",
+    "Gufasha mu masomo"
+  ],
+  "Learning disability support": [
+    "Soutien aux difficultés d’apprentissage",
+    "Gufasha abafite ibibazo byo kwiga"
+  ],
+  "School readiness programs": [
+    "Programmes de préparation scolaire",
+    "Gahunda zo kwitegura ishuri"
+  ],
+  "Teacher and parent training": [
+    "Formation des enseignants et parents",
+    "Amahugurwa y'abarimu n'ababyeyi"
+  ],
+  "Educational assessments": [
+    "Évaluations éducatives",
+    "Isuzuma ry'uburezi"
+  ],
+  "Individualized Education Plans (IEPs)": [
+    "Plans éducatifs individualisés",
+    "Gahunda z'uburezi zigenewe buri mwana"
+  ],
+  "Psychological evaluations": [
+    "Évaluations psychologiques",
+    "Isuzuma ry'imitekerereze"
+  ],
+  "Behavioral assessments": [
+    "Évaluations comportementales",
+    "Isuzuma ry'imyitwarire"
+  ],
+  "Emotional and social assessments": [
+    "Évaluations émotionnelles et sociales",
+    "Isuzuma ry'amarangamutima n'imibanire"
+  ],
+  "Counseling services": [
+    "Services de conseil",
+    "Serivisi z'ubujyanama"
+  ],
+  "Child and adolescent therapy": [
+    "Thérapie pour enfants et adolescents",
+    "Ubuvuzi bw'abana n'ingimbi"
+  ],
+  "Trauma-informed interventions": [
+    "Interventions tenant compte des traumatismes",
+    "Ubuvuzi bwita ku ngaruka z'ihungabana"
+  ],
+  "Mental health support programs": [
+    "Programmes de soutien psychologique",
+    "Gahunda zo gufasha ubuzima bwo mu mutwe"
+  ],
+  "Autism spectrum disorder interventions": [
+    "Accompagnement des troubles du spectre autistique",
+    "Gufasha abafite autism"
+  ],
+  "Behavioral therapy support": [
+    "Soutien en thérapie comportementale",
+    "Inkunga mu buvuzi bw'imyitwarire"
+  ],
+  "Social skills training": [
+    "Apprentissage des compétences sociales",
+    "Kwiga ubushobozi bwo kubana n'abandi"
+  ],
+  "Emotional regulation programs": [
+    "Programmes de régulation émotionnelle",
+    "Gahunda zo gucunga amarangamutima"
+  ],
+  "Depression screening and management": [
+    "Dépistage et prise en charge de la dépression",
+    "Gusuzuma no kuvura kwiheba"
+  ],
+  "Parent support and guidance": [
+    "Soutien et conseils aux parents",
+    "Inkunga n'ubujyanama ku babyeyi"
+  ],
+  "Individual therapeutic interventions": [
+    "Interventions thérapeutiques individuelles",
+    "Ubuvuzi bugenewe buri muntu"
+  ],
+  "Physical rehabilitation": [
+    "Réadaptation physique",
+    "Ubuvuzi bwo kugarura ubushobozi bw'umubiri"
+  ],
+  "Mobility and posture improvement": [
+    "Amélioration de la mobilité et de la posture",
+    "Kunoza kugenda n'imyicarire"
+  ],
+  "Muscle strengthening": [
+    "Renforcement musculaire",
+    "Gukomeza imikaya"
+  ],
+  "Pain management": [
+    "Gestion de la douleur",
+    "Kugabanya ububabare"
+  ],
+  "Neurological rehabilitation": [
+    "Réadaptation neurologique",
+    "Ubuvuzi bwo kugarura ubushobozi bw'imyakura"
+  ],
+  "Pediatric physiotherapy": [
+    "Kinésithérapie pédiatrique",
+    "Ubuvuzi bw'imyitozo ku bana"
+  ],
+  "Injury recovery support": [
+    "Soutien après une blessure",
+    "Gufasha gukira ibikomere"
+  ],
+  "Family counseling": [
+    "Conseil familial",
+    "Ubujyanama ku miryango"
+  ],
+  "Parent coaching and guidance": [
+    "Accompagnement des parents",
+    "Gutoza no kugisha inama ababyeyi"
+  ],
+  "Caregiver support programs": [
+    "Programmes de soutien aux aidants",
+    "Gahunda zo gufasha abita ku barwayi"
+  ],
+  "Home intervention planning": [
+    "Planification des soins à domicile",
+    "Gutegura ubuvuzi bwo mu rugo"
+  ],
+  "Family-centered rehabilitation approaches": [
+    "Réadaptation centrée sur la famille",
+    "Ubuvuzi bufatanya n'umuryango"
+  ],
+  "Virtual therapy sessions": [
+    "Séances de thérapie à distance",
+    "Amasomo y'ubuvuzi hakoreshejwe ikoranabuhanga"
+  ],
+  "Online counseling": [
+    "Conseil en ligne",
+    "Ubujyanama kuri interineti"
+  ],
+  "Parent consultation": [
+    "Consultations pour les parents",
+    "Ubujyanama ku babyeyi"
+  ],
+  "Distance intervention programs": [
+    "Programmes d’intervention à distance",
+    "Gahunda z'ubuvuzi bwa kure"
+  ],
+  "Remote educational support": [
+    "Soutien éducatif à distance",
+    "Inkunga y'uburezi bwa kure"
+  ],
+  "Early language stimulation": [
+    "Stimulation précoce du langage",
+    "Gukangura ururimi hakiri kare"
+  ],
+  "Reading and pre-reading interventions": [
+    "Lecture et préparation à la lecture",
+    "Gusoma no kwitegura gusoma"
+  ],
+  "Communication development": [
+    "Développement de la communication",
+    "Guteza imbere gushyikirana"
+  ],
+  "Bilingual language support": [
+    "Soutien au bilinguisme",
+    "Inkunga mu kwiga indimi ebyiri"
+  ],
+  "Literacy enhancement programs": [
+    "Programmes d’amélioration de la lecture et de l’écriture",
+    "Gahunda zo kunoza gusoma no kwandika"
+  ],
+  "Recreational therapy activities": [
+    "Activités de thérapie récréative",
+    "Ibikorwa by'ubuvuzi binyuze mu myidagaduro"
+  ],
+  "Inclusive play sessions": [
+    "Séances de jeux inclusifs",
+    "Imikino idaheza"
+  ],
+  "Sports and developmental games": [
+    "Sports et jeux de développement",
+    "Siporo n'imikino iteza imbere imikurire"
+  ],
+  "Homework support programs": [
+    "Programmes d’aide aux devoirs",
+    "Gahunda zo gufasha mu mikoro"
+  ],
+  "Social interaction activities": [
+    "Activités d’interaction sociale",
+    "Ibikorwa byo gusabana"
+  ],
+  "Creative arts and music activities": [
+    "Activités artistiques et musicales",
+    "Ibikorwa by'ubuhanzi n'umuziki"
+  ],
+  "ADLs / Life Skills": [
+    "Vie quotidienne / autonomie",
+    "Ibikorwa bya buri munsi / ubushobozi bwo kwigenga"
+  ],
+  "Sensory Regulation": [
+    "Régulation sensorielle",
+    "Gucunga ibyiyumvo"
+  ],
+  "Fine-Motor Skills": [
+    "Motricité fine",
+    "Ubushobozi bw'imikaya mito"
+  ],
+  "Communication Support": [
+    "Soutien à la communication",
+    "Inkunga mu gushyikirana"
+  ],
+  "School Participation": [
+    "Participation scolaire",
+    "Uruhare mu bikorwa by'ishuri"
+  ],
+  "Functional / Cognitive Skills": [
+    "Capacités fonctionnelles / cognitives",
+    "Ubushobozi bwo gukora / gutekereza"
+  ],
+  "Psychological Support": [
+    "Soutien psychologique",
+    "Inkunga mu mitekerereze"
+  ],
+  "Occupational Therapists": [
+    "Ergothérapeutes",
+    "Abavuzi bafasha mu mirimo ya buri munsi"
+  ],
+  "Speech & Language Therapists": [
+    "Orthophonistes",
+    "Abavuzi bafasha mu kuvuga"
+  ],
+  "Physiotherapists": [
+    "Kinésithérapeutes",
+    "Abavuzi b'imyitozo ngororamubiri"
+  ],
+  "Psychologists": [
+    "Psychologues",
+    "Inzobere mu mitekerereze"
+  ],
+  "Special Needs Educators": [
+    "Éducateurs spécialisés",
+    "Abarimu b'uburezi bwihariye"
+  ],
+  "Counselors": [
+    "Conseillers",
+    "Abajyanama"
+  ],
+  "Therapy Assistants": [
+    "Assistants thérapeutiques",
+    "Abafasha mu buvuzi"
+  ],
+  "Administrative Staff": [
+    "Personnel administratif",
+    "Abakozi b'ubuyobozi"
+  ],
+  "Provide professional rehabilitation and therapy services to children and adults.": [
+    "Fournir des services professionnels de réadaptation aux enfants et adultes.",
+    "Gutanga ubuvuzi bw'umwuga bwo kugarura ubushobozi ku bana n'abantu bakuru."
+  ],
+  "Support individuals with disabilities and developmental disorders through inclusive interventions.": [
+    "Accompagner les personnes handicapées et présentant des troubles du développement.",
+    "Gufasha abafite ubumuga n'ibibazo by'imikurire mu buryo budaheza."
+  ],
+  "Promote mental health awareness and psychological wellbeing.": [
+    "Promouvoir la santé mentale et le bien-être psychologique.",
+    "Guteza imbere ubumenyi ku buzima bwo mu mutwe no kumererwa neza."
+  ],
+  "Improve communication, learning, and functional independence.": [
+    "Améliorer la communication, l’apprentissage et l’autonomie.",
+    "Kunoza gushyikirana, kwiga no kwigenga."
+  ],
+  "Provide family-centered therapeutic support.": [
+    "Fournir un soutien thérapeutique centré sur la famille.",
+    "Gutanga ubuvuzi bufatanya n'umuryango."
+  ],
+  "Promote inclusive education and special needs orientation.": [
+    "Promouvoir l’éducation inclusive et spécialisée.",
+    "Guteza imbere uburezi budaheza n'uburezi bwihariye."
+  ],
+  "Expand access through teletherapy and community outreach.": [
+    "Élargir l’accès par la téléthérapie et les actions communautaires.",
+    "Kwegereza abantu ubuvuzi hifashishijwe ikoranabuhanga no gusanga abaturage."
+  ],
+  "Offer recreational and after-school developmental programs.": [
+    "Proposer des loisirs et activités de développement après l’école.",
+    "Gutanga gahunda z'imyidagaduro n'iterambere nyuma y'amasomo."
+  ],
+  "To become a leading international rehabilitation and inclusive intervention center that promotes independence, mental wellness, inclusion, and holistic development for individuals with special needs and rehabilitation challenges.": [
+    "Devenir un centre international de référence en réadaptation et inclusion, favorisant l’autonomie, la santé mentale et le développement global des personnes ayant des besoins spécifiques.",
+    "Kuba ikigo mpuzamahanga cy'indashyikirwa mu buvuzi bwo kugarura ubushobozi no kudaheza, giteza imbere kwigenga, ubuzima bwo mu mutwe n'iterambere ry'abafite ibyo bakeneye byihariye."
+  ],
+  "To provide high-quality, affordable, and professional rehabilitation, therapy, educational support, and mental health services through multidisciplinary interventions that empower individuals, families, schools, and communities.": [
+    "Offrir des services professionnels, accessibles et de qualité en réadaptation, thérapie, éducation et santé mentale, pour soutenir les personnes, familles, écoles et communautés.",
+    "Gutanga ubuvuzi, inkunga y'uburezi n'ubuzima bwo mu mutwe byiza kandi bihendutse, binyuze mu nzobere zitandukanye zifasha abantu, imiryango, amashuri n'abaturage."
+  ],
+  "SM-International Rehab was founded to bridge the gap in inclusive rehabilitation and mental health services in Rwanda and beyond. Under Mr. Samuel's leadership, the clinic brings together occupational therapy, speech and language therapy, physiotherapy, psychology and special needs education under one roof — so that every child, adolescent, adult and family receives coordinated, compassionate care.": [
+    "SM-International Rehab a été fondée pour améliorer l’accès à la réadaptation inclusive et aux services de santé mentale au Rwanda et au-delà. Sous la direction de M. Samuel, la clinique réunit l’ergothérapie, l’orthophonie, la kinésithérapie, la psychologie et l’éducation spécialisée pour offrir des soins coordonnés et bienveillants à chaque famille.",
+    "SM-International Rehab yashinzwe kugira ngo yongere ubuvuzi bwo kugarura ubushobozi budaheza n'ubuvuzi bwo mu mutwe mu Rwanda no hanze yarwo. Iyobowe na Bwana Samuel, ihuriza hamwe ubuvuzi bufasha mu mirimo ya buri munsi, kuvuga, imyitozo, imitekerereze n'uburezi bwihariye kugira ngo buri mwana, umuntu mukuru n'umuryango babone ubuvuzi bwuzuzanya."
+  ],
+  "I confirm that the information provided above is accurate to the best of my knowledge. I understand that this form records contact and initial service information and does not replace a full clinical assessment. I consent to being contacted using the method selected above about appointments and rehabilitation-related service coordination.": [
+    "Je confirme l’exactitude des informations fournies à ma connaissance. Ce formulaire recueille les informations initiales et ne remplace pas une évaluation clinique complète. J’accepte d’être contacté selon le moyen choisi au sujet des rendez-vous et de la coordination des soins.",
+    "Nemeza ko amakuru natanze ari ukuri uko mbizi. Nzi ko iyi fishi ikusanya amakuru y'ibanze kandi idasimbura isuzuma ryuzuye ry'ubuzima. Nemeye kuvugishwa mu buryo nahisemo ku bijyanye na gahunda n'ubuvuzi."
+  ],
+  "Choose where new report and booking alerts are sent. Emails start once the clinic's sending domain is verified.": [
+    "Choisissez l’adresse des alertes. Les e-mails commenceront après vérification du domaine de la clinique.",
+    "Hitamo aho integuza za raporo n'ubusabe zoherezwa. Imeyili zizatangira izina ry'urubuga rw'ivuriro rimaze kwemezwa."
+  ],
+  "New staff sign up on the Staff login page, then appear here for approval.": [
+    "Les nouveaux employés s’inscrivent sur la page de connexion et apparaissent ici pour approbation.",
+    "Abakozi bashya biyandikisha ku rupapuro rwo kwinjira bakagaragara hano kugira ngo bemezwe."
   ]
 };

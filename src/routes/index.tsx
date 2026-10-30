@@ -67,7 +67,7 @@ function Index() {
         <section className="mx-auto max-w-7xl px-4 py-12">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v) => (
-              <div key={t(v.title)} className="liquid-hover rounded-2xl border bg-card p-6 hover:-translate-y-1 hover:shadow-soft">
+              <div key={v.title} className="liquid-hover rounded-2xl border bg-card p-6 hover:-translate-y-1 hover:shadow-soft">
                 <v.icon className="h-9 w-9 text-brand-green" />
                 <h3 className="mt-4 text-lg font-bold text-primary">{t(v.title)}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{t(v.text)}</p>

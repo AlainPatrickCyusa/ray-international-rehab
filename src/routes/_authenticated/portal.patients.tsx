@@ -115,7 +115,7 @@ function PatientsPage() {
               <div className="flex flex-wrap gap-2">
                 {SERVICES.map((s) => (
                   <label key={s.slug} className="flex items-center gap-2 rounded-full border px-3 py-1 text-xs has-[:checked]:bg-secondary">
-                    <input type="checkbox" name="services" value={t(s.title)} defaultChecked={editing?.services.includes(s.title)} />{t(s.title)}
+                    <input type="checkbox" name="services" value={s.title} defaultChecked={editing?.services.includes(s.title)} />{t(s.title)}
                   </label>
                 ))}
               </div>

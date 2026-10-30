@@ -26,9 +26,9 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   errorComponent: ({ reset }) => (
     <main className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-2xl font-bold text-primary">The booking page didn't load</h1>
+      <h1 className="text-2xl font-bold text-primary">{t("The booking page didn't load")}</h1>
       <p className="mt-2 text-muted-foreground">Please try again, or call us at {CLINIC.phone}.</p>
-      <Button className="mt-6" onClick={() => { reset(); window.location.reload(); }}>Try again</Button>
+      <Button className="mt-6" onClick={() => { reset(); window.location.reload(); }}>{t("Try again")}</Button>
     </main>
   ),
 });
@@ -77,8 +77,8 @@ function Radios({ label, name, options }: { label: string; name: string; options
       <legend className="text-sm font-medium">{t(label)}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <label key={t(o)} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-secondary">
-            <input type="radio" name={name} value={t(o)} className="accent-[var(--primary)]" /> {t(o)}
+          <label key={o} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-secondary">
+            <input type="radio" name={name} value={o} className="accent-[var(--primary)]" /> {t(o)}
           </label>
         ))}
       </div>
@@ -182,8 +182,8 @@ function ContactPage() {
                 <legend className="text-sm font-medium">{t("Areas of support requested")}</legend>
                 <div className="flex flex-wrap gap-2">
                   {SUPPORT_AREAS.map((a) => (
-                    <label key={t(a)} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm has-[:checked]:border-brand-green has-[:checked]:bg-accent">
-                      <input type="checkbox" name="support_areas" value={t(a)} /> {t(a)}
+                    <label key={a} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm has-[:checked]:border-brand-green has-[:checked]:bg-accent">
+                      <input type="checkbox" name="support_areas" value={a} /> {t(a)}
                     </label>
                   ))}
                 </div>
@@ -200,7 +200,7 @@ function ContactPage() {
             <section className="rounded-2xl border bg-card p-6 sm:p-8 space-y-4">
               <label className="flex gap-3 text-sm">
                 <input type="checkbox" name="consent" className="mt-1" required />
-                <span>I confirm that the information provided above is accurate to the best of my knowledge. I understand that this form records contact and initial service information and does not replace a full clinical assessment. I consent to being contacted using the method selected above about appointments and rehabilitation-related service coordination.</span>
+                <span>{t("I confirm that the information provided above is accurate to the best of my knowledge. I understand that this form records contact and initial service information and does not replace a full clinical assessment. I consent to being contacted using the method selected above about appointments and rehabilitation-related service coordination.")}</span>
               </label>
               <Field label={t("Client / Parent / Guardian name (signature)")} name="signature_name" required />
             </section>

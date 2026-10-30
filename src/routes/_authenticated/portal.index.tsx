@@ -47,7 +47,7 @@ function Overview() {
       <p className="text-muted-foreground">{user?.email}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c) => (
-          <div key={t(c.label)} className="rounded-2xl border bg-card p-6">
+          <div key={c.label} className="rounded-2xl border bg-card p-6">
             <c.icon className="h-6 w-6 text-brand-green" />
             <p className="mt-4 text-3xl font-bold">{c.value ?? "–"}</p>
             <p className="text-sm text-muted-foreground">{t(c.label)}</p>

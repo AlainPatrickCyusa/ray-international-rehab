@@ -38,7 +38,7 @@ function ServicesPage() {
               <p className="mt-3 text-muted-foreground">{t(s.summary)}</p>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {s.items.map((i) => (
-                  <li key={t(i)} className="flex gap-2 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />{t(i)}</li>
+                  <li key={i} className="flex gap-2 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />{t(i)}</li>
                 ))}
               </ul>
             </article>

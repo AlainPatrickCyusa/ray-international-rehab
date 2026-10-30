@@ -94,7 +94,7 @@ function ReportsInbox() {
     <div className="mt-4">
       <div className="flex flex-wrap gap-2">
         {["submitted", "reviewed", "needs changes", "all"].map((f) => (
-          <Button key={t(f)} size="sm" variant={filter === f ? "default" : "outline"} onClick={() => setFilter(f)}>{t(f)}</Button>
+          <Button key={f} size="sm" variant={filter === f ? "default" : "outline"} onClick={() => setFilter(f)}>{t(f)}</Button>
         ))}
       </div>
       <div className="mt-4 space-y-4">
@@ -224,7 +224,7 @@ function Staff() {
           ))}
         </tbody>
       </table>
-      <p className="p-3 text-xs text-muted-foreground">New staff sign up on the Staff login page, then appear here for approval.</p>
+      <p className="p-3 text-xs text-muted-foreground">{t("New staff sign up on the Staff login page, then appear here for approval.")}</p>
     </div>
   );
 }
@@ -253,7 +253,7 @@ function AlertSettings() {
   );
   return (
     <div className="mt-4 max-w-xl space-y-4 rounded-2xl border bg-card p-6">
-      <p className="text-sm text-muted-foreground">Choose where new report and booking alerts are sent. Emails start once the clinic's sending domain is verified.</p>
+      <p className="text-sm text-muted-foreground">{t("Choose where new report and booking alerts are sent. Emails start once the clinic's sending domain is verified.")}</p>
       {box("alerts_enabled", "Send email alerts")}
       <div className="space-y-1.5"><label className="text-sm font-medium" htmlFor="alert_email">{t("Alert email address")}</label>
         <Input id="alert_email" type="email" value={form.alert_email} onChange={(e) => setForm({ ...form, alert_email: e.target.value })} placeholder="admin@yourclinic.com" /></div>
