@@ -22,7 +22,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-current/15 py-4 text-center text-xs opacity-75">
-        © {new Date().getFullYear()} {CLINIC.name}. All rights reserved.<Link to="/auth" aria-label="Team access" className="ml-1 opacity-40 hover:opacity-100">·</Link>
+        © {new Date().getFullYear()} {CLINIC.name}. All rights reserved.<Link to="/auth" aria-label="Team access" className="ml-3 opacity-60 hover:opacity-100">Team access</Link>
       </div>
     </footer>
   );

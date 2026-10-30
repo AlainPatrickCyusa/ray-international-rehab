@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export const Route = createFileRoute("/_authenticated/portal")({
   head: () => ({
@@ -40,6 +41,7 @@ function PortalLayout() {
           <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="SM Rehab" className="h-10" /></Link>
           <ThemeToggle />
         </div>
+        <div className="px-4 pb-4"><LanguageSwitcher /></div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col">
           {isTeam && links.map((l) => (
             <Link key={l.to} to={l.to} activeOptions={{ exact: "exact" in l }}

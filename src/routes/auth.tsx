@@ -7,11 +7,12 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Team Access | SM-International Rehabilitation Clinic" },
+      { title: "Doctor Sign In | SM-International Rehabilitation Clinic" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
       { property: "og:title", content: "Staff Login" },
@@ -72,10 +73,12 @@ function AuthPage() {
       <SiteHeader />
       <main className="flex min-h-[calc(100vh-5rem)] items-center justify-center px-4 py-12">
         <div className="w-full max-w-md rounded-2xl border bg-card p-8 shadow-soft">
+          <ShieldCheck className="mb-4 h-9 w-9 text-brand-green" />
           <h1 className="text-2xl font-bold text-primary">
-            {mode === "signin" ? "Staff sign in" : mode === "signup" ? "Create staff account" : "Reset password"}
+            {mode === "signin" ? "Doctor sign in" : mode === "signup" ? "Request staff access" : "Reset password"}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">For doctors, therapists and administrators of the clinic.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Staff access requires administrator approval.</p>
           <form onSubmit={submit} className="mt-6 space-y-4">
             {mode === "signup" && (
               <div className="space-y-1.5"><Label htmlFor="full_name">Full name</Label><Input id="full_name" name="full_name" required /></div>
@@ -97,11 +100,11 @@ function AuthPage() {
           <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
             {mode === "signin" ? (
               <>
-                <button className="text-primary hover:underline" onClick={() => setMode("signup")}>Create an account</button>
-                <button className="text-muted-foreground hover:underline" onClick={() => setMode("forgot")}>Forgot password?</button>
+                <Button variant="link" className="h-auto p-0" onClick={() => setMode("signup")}>Request staff access</Button>
+                <Button variant="link" className="h-auto p-0" onClick={() => setMode("forgot")}>Forgot password?</Button>
               </>
             ) : (
-              <button className="text-primary hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
+              <Button variant="link" className="h-auto p-0" onClick={() => setMode("signin")}>Back to sign in</Button>
             )}
           </div>
         </div>

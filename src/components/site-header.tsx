@@ -5,6 +5,7 @@ import logo from "@/assets/sm-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useAuth } from "@/hooks/use-auth";
+import { LanguageSwitcher } from "./language-switcher";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -32,6 +33,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           {user && (
             <Button asChild className="hidden sm:inline-flex">
