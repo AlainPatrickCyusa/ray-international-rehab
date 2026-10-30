@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
@@ -5,6 +6,7 @@ import logo from "@/assets/sm-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useAuth } from "@/hooks/use-auth";
+import { LanguageSwitcher } from "./language-switcher";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -14,6 +16,7 @@ const NAV = [
 ] as const;
 
 export function SiteHeader() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
   return (
@@ -27,18 +30,19 @@ export function SiteHeader() {
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
               activeProps={{ className: "text-primary bg-secondary" }}>
-              {n.label}
+              {t(n.label)}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           {user && (
             <Button asChild className="hidden sm:inline-flex">
-              <Link to="/portal">Staff portal</Link>
+              <Link to="/portal">{t("Staff portal")}</Link>
             </Button>
           )}
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label={t("Menu")}>
             {open ? <X /> : <Menu />}
           </Button>
         </div>
@@ -46,10 +50,10 @@ export function SiteHeader() {
       {open && (
         <nav className="flex flex-col border-t px-4 py-3 lg:hidden">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-medium">{n.label}</Link>
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-medium">{t(n.label)}</Link>
           ))}
           {user && (
-            <Link to="/portal" onClick={() => setOpen(false)} className="py-2 font-medium text-primary">Staff portal</Link>
+            <Link to="/portal" onClick={() => setOpen(false)} className="py-2 font-medium text-primary">{t("Staff portal")}</Link>
           )}
         </nav>
       )}

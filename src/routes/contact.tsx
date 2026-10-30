@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
@@ -25,9 +26,9 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   errorComponent: ({ reset }) => (
     <main className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-2xl font-bold text-primary">The booking page didn't load</h1>
+      <h1 className="text-2xl font-bold text-primary">{t("The booking page didn't load")}</h1>
       <p className="mt-2 text-muted-foreground">Please try again, or call us at {CLINIC.phone}.</p>
-      <Button className="mt-6" onClick={() => { reset(); window.location.reload(); }}>Try again</Button>
+      <Button className="mt-6" onClick={() => { reset(); window.location.reload(); }}>{t("Try again")}</Button>
     </main>
   ),
 });
@@ -60,22 +61,24 @@ const schema = z.object({
 });
 
 function Field({ label, name, type = "text", required, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
+  const { t } = useLanguage();
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={name}>{label}{required && <span className="text-destructive"> *</span>}</Label>
+      <Label htmlFor={name}>{t(label)}{required && <span className="text-destructive"> *</span>}</Label>
       <Input id={name} name={name} type={type} required={required} placeholder={placeholder} />
     </div>
   );
 }
 
 function Radios({ label, name, options }: { label: string; name: string; options: string[] }) {
+  const { t } = useLanguage();
   return (
     <fieldset className="space-y-2">
-      <legend className="text-sm font-medium">{label}</legend>
+      <legend className="text-sm font-medium">{t(label)}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <label key={o} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-secondary">
-            <input type="radio" name={name} value={o} className="accent-[var(--primary)]" /> {o}
+            <input type="radio" name={name} value={o} className="accent-[var(--primary)]" /> {t(o)}
           </label>
         ))}
       </div>
@@ -95,6 +98,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
 }
 
 function ContactPage() {
+  const { t } = useLanguage();
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -113,7 +117,7 @@ function ContactPage() {
     const { error } = await supabase.from("intake_submissions").insert({ ...parsed.data, support_areas });
     setSending(false);
     if (error) {
-      toast.error("Could not send your form. Please try again or call us.");
+      toast.error(t("Could not send your form. Please try again or call us."));
       return;
     }
     setDone(true);
@@ -124,8 +128,8 @@ function ContactPage() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-5xl px-4 py-16">
-        <p className="font-semibold text-brand-green">Contact & intake form</p>
-        <h1 className="mt-2 text-4xl font-extrabold text-primary">Book an appointment</h1>
+        <p className="font-semibold text-brand-green">{t("Contact & intake form")}</p>
+        <h1 className="mt-2 text-4xl font-extrabold text-primary">{t("Book an appointment")}</h1>
         <div className="mt-4 flex flex-wrap gap-4 text-muted-foreground">
           <a href={`tel:${CLINIC.phoneRaw}`} className="flex items-center gap-2 hover:text-primary"><Phone className="h-4 w-4" />{CLINIC.phone}</a>
           <a href={`mailto:${CLINIC.email}`} className="flex items-center gap-2 hover:text-primary"><Mail className="h-4 w-4" />{CLINIC.email}</a>
@@ -134,74 +138,74 @@ function ContactPage() {
         {done ? (
           <div className="mt-10 rounded-2xl border bg-card p-10 text-center">
             <CheckCircle2 className="mx-auto h-14 w-14 text-brand-green" />
-            <h2 className="mt-4 text-2xl font-bold">Thank you — your form has been received</h2>
-            <p className="mt-2 text-muted-foreground">Our team will review your request and contact you using your preferred method.</p>
-            <Button className="mt-6" onClick={() => setDone(false)}>Submit another form</Button>
+            <h2 className="mt-4 text-2xl font-bold">{t("Thank you — your form has been received")}</h2>
+            <p className="mt-2 text-muted-foreground">{t("Our team will review your request and contact you using your preferred method.")}</p>
+            <Button className="mt-6" onClick={() => setDone(false)}>{t("Submit another form")}</Button>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="mt-10 space-y-6">
-            <p className="flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck className="h-4 w-4 text-brand-green" /> Confidential client information — stored and shared securely.</p>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck className="h-4 w-4 text-brand-green" />{t("Confidential client information — stored and shared securely.")}</p>
             <section className="rounded-2xl border bg-card p-6 sm:p-8 space-y-4">
-              <Radios label="Referral source" name="referral_source" options={["Parent/Guardian", "School", "Doctor", "Self", "Other"]} />
+              <Radios label={t("Referral source")} name="referral_source" options={["Parent/Guardian", "School", "Doctor", "Self", "Other"]} />
               <div className="space-y-1.5">
-                <Label htmlFor="main_reason">Main reason for contact <span className="text-destructive">*</span></Label>
+                <Label htmlFor="main_reason">{t("Main reason for contact")}<span className="text-destructive">*</span></Label>
                 <Textarea id="main_reason" name="main_reason" required rows={3} maxLength={2000} />
               </div>
             </section>
 
-            <Section n={1} title="Client / service user details">
-              <Field label="Full name" name="full_name" required />
-              <Field label="Preferred name" name="preferred_name" />
-              <Field label="Date of birth / Age" name="date_of_birth" />
-              <Field label="Gender (optional)" name="gender" />
-              <Field label="Home address / Village" name="address" />
-              <Field label="Primary phone number" name="phone" type="tel" required />
-              <Field label="Email address" name="email" type="email" />
-              <div className="sm:col-span-2"><Radios label="Preferred contact method" name="contact_method" options={["Phone", "WhatsApp", "Email", "Other"]} /></div>
+            <Section n={1} title={t("Client / service user details")}>
+              <Field label={t("Full name")} name="full_name" required />
+              <Field label={t("Preferred name")} name="preferred_name" />
+              <Field label={t("Date of birth / Age")} name="date_of_birth" />
+              <Field label={t("Gender (optional)")} name="gender" />
+              <Field label={t("Home address / Village")} name="address" />
+              <Field label={t("Primary phone number")} name="phone" type="tel" required />
+              <Field label={t("Email address")} name="email" type="email" />
+              <div className="sm:col-span-2"><Radios label={t("Preferred contact method")} name="contact_method" options={["Phone", "WhatsApp", "Email", "Other"]} /></div>
             </Section>
 
-            <Section n={2} title="Parent / guardian details (if applicable)">
-              <Field label="Parent / Guardian name" name="guardian_name" />
-              <Field label="Relationship to client" name="guardian_relationship" />
-              <Field label="Phone number" name="guardian_phone" type="tel" />
-              <Field label="Email address" name="guardian_email" type="email" />
+            <Section n={2} title={t("Parent / guardian details (if applicable)")}>
+              <Field label={t("Parent / Guardian name")} name="guardian_name" />
+              <Field label={t("Relationship to client")} name="guardian_relationship" />
+              <Field label={t("Phone number")} name="guardian_phone" type="tel" />
+              <Field label={t("Email address")} name="guardian_email" type="email" />
             </Section>
 
-            <Section n={3} title="Emergency contact">
-              <Field label="Full name" name="emergency_name" />
-              <Field label="Relationship to client" name="emergency_relationship" />
-              <Field label="Phone number" name="emergency_phone" type="tel" />
+            <Section n={3} title={t("Emergency contact")}>
+              <Field label={t("Full name")} name="emergency_name" />
+              <Field label={t("Relationship to client")} name="emergency_relationship" />
+              <Field label={t("Phone number")} name="emergency_phone" type="tel" />
             </Section>
 
-            <Section n={4} title="Referral and rehabilitation needs">
+            <Section n={4} title={t("Referral and rehabilitation needs")}>
               <fieldset className="sm:col-span-2 space-y-2">
-                <legend className="text-sm font-medium">Areas of support requested</legend>
+                <legend className="text-sm font-medium">{t("Areas of support requested")}</legend>
                 <div className="flex flex-wrap gap-2">
                   {SUPPORT_AREAS.map((a) => (
                     <label key={a} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm has-[:checked]:border-brand-green has-[:checked]:bg-accent">
-                      <input type="checkbox" name="support_areas" value={a} /> {a}
+                      <input type="checkbox" name="support_areas" value={a} /> {t(a)}
                     </label>
                   ))}
                 </div>
               </fieldset>
               <div className="sm:col-span-2 space-y-1.5">
-                <Label htmlFor="diagnosis">Relevant diagnosis / medical information (if any)</Label>
+                <Label htmlFor="diagnosis">{t("Relevant diagnosis / medical information (if any)")}</Label>
                 <Textarea id="diagnosis" name="diagnosis" rows={3} maxLength={2000} />
               </div>
-              <Field label="Current school / workplace" name="school_workplace" />
-              <Field label="Preferred appointment days / times" name="preferred_times" placeholder="e.g. Mon & Wed mornings" />
-              <div className="sm:col-span-2"><Radios label="Preferred location / format" name="location_format" options={["Clinic", "Home visit", "School visit", "Teleconsultation"]} /></div>
+              <Field label={t("Current school / workplace")} name="school_workplace" />
+              <Field label={t("Preferred appointment days / times")} name="preferred_times" placeholder="e.g. Mon & Wed mornings" />
+              <div className="sm:col-span-2"><Radios label={t("Preferred location / format")} name="location_format" options={["Clinic", "Home visit", "School visit", "Teleconsultation"]} /></div>
             </Section>
 
             <section className="rounded-2xl border bg-card p-6 sm:p-8 space-y-4">
               <label className="flex gap-3 text-sm">
                 <input type="checkbox" name="consent" className="mt-1" required />
-                <span>I confirm that the information provided above is accurate to the best of my knowledge. I understand that this form records contact and initial service information and does not replace a full clinical assessment. I consent to being contacted using the method selected above about appointments and rehabilitation-related service coordination.</span>
+                <span>{t("I confirm that the information provided above is accurate to the best of my knowledge. I understand that this form records contact and initial service information and does not replace a full clinical assessment. I consent to being contacted using the method selected above about appointments and rehabilitation-related service coordination.")}</span>
               </label>
-              <Field label="Client / Parent / Guardian name (signature)" name="signature_name" required />
+              <Field label={t("Client / Parent / Guardian name (signature)")} name="signature_name" required />
             </section>
 
-            <Button type="submit" size="lg" disabled={sending} className="w-full sm:w-auto">{sending ? "Sending…" : "Submit intake form"}</Button>
+            <Button type="submit" size="lg" disabled={sending} className="w-full sm:w-auto">{sending ? t("Sending…") : t("Submit intake form")}</Button>
           </form>
         )}
       </main>

@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -7,11 +8,12 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Team Access | SM-International Rehabilitation Clinic" },
+      { title: "Doctor Sign In | SM-International Rehabilitation Clinic" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
       { property: "og:title", content: "Staff Login" },
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [busy, setBusy] = useState(false);
@@ -47,12 +50,12 @@ function AuthPage() {
         const full_name = String(fd.get("full_name") ?? "").trim().slice(0, 150);
         const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/auth", data: { full_name } } });
         if (error) throw error;
-        toast.success("Check your email to confirm your account. An admin will then grant you access.");
+        toast.success(t("Check your email to confirm your account. An admin will then grant you access."));
         setMode("signin");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
         if (error) throw error;
-        toast.success("Password reset link sent to your email.");
+        toast.success(t("Password reset link sent to your email."));
         setMode("signin");
       }
     } catch (err) {
@@ -72,36 +75,38 @@ function AuthPage() {
       <SiteHeader />
       <main className="flex min-h-[calc(100vh-5rem)] items-center justify-center px-4 py-12">
         <div className="w-full max-w-md rounded-2xl border bg-card p-8 shadow-soft">
+          <ShieldCheck className="mb-4 h-9 w-9 text-brand-green" />
           <h1 className="text-2xl font-bold text-primary">
-            {mode === "signin" ? "Staff sign in" : mode === "signup" ? "Create staff account" : "Reset password"}
+            {mode === "signin" ? t("Doctor sign in") : mode === "signup" ? t("Request staff access") : t("Reset password")}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">For doctors, therapists and administrators of the clinic.</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("For doctors, therapists and administrators of the clinic.")}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{t("Staff access requires administrator approval.")}</p>
           <form onSubmit={submit} className="mt-6 space-y-4">
             {mode === "signup" && (
-              <div className="space-y-1.5"><Label htmlFor="full_name">Full name</Label><Input id="full_name" name="full_name" required /></div>
+              <div className="space-y-1.5"><Label htmlFor="full_name">{t("Full name")}</Label><Input id="full_name" name="full_name" required /></div>
             )}
-            <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" required /></div>
+            <div className="space-y-1.5"><Label htmlFor="email">{t("Email")}</Label><Input id="email" name="email" type="email" required /></div>
             {mode !== "forgot" && (
-              <div className="space-y-1.5"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" minLength={6} required /></div>
+              <div className="space-y-1.5"><Label htmlFor="password">{t("Password")}</Label><Input id="password" name="password" type="password" minLength={6} required /></div>
             )}
             <Button type="submit" className="w-full" disabled={busy}>
-              {busy ? "Please wait…" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
+              {busy ? t("Please wait…") : mode === "signin" ? t("Sign in") : mode === "signup" ? t("Create account") : t("Send reset link")}
             </Button>
           </form>
           {mode !== "forgot" && (
             <>
-              <div className="my-4 text-center text-xs text-muted-foreground">or</div>
-              <Button variant="outline" className="w-full" onClick={google}>Continue with Google</Button>
+              <div className="my-4 text-center text-xs text-muted-foreground">{t("or")}</div>
+              <Button variant="outline" className="w-full" onClick={google}>{t("Continue with Google")}</Button>
             </>
           )}
           <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
             {mode === "signin" ? (
               <>
-                <button className="text-primary hover:underline" onClick={() => setMode("signup")}>Create an account</button>
-                <button className="text-muted-foreground hover:underline" onClick={() => setMode("forgot")}>Forgot password?</button>
+                <Button variant="link" className="h-auto p-0" onClick={() => setMode("signup")}>{t("Request staff access")}</Button>
+                <Button variant="link" className="h-auto p-0" onClick={() => setMode("forgot")}>{t("Forgot password?")}</Button>
               </>
             ) : (
-              <button className="text-primary hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
+              <Button variant="link" className="h-auto p-0" onClick={() => setMode("signin")}>{t("Back to sign in")}</Button>
             )}
           </div>
         </div>

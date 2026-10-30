@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/_authenticated/portal/admin")({
 });
 
 function AdminPage() {
+  const { t } = useLanguage();
   const { isAdmin, loading } = useAuth();
   const qc = useQueryClient();
 
@@ -40,18 +42,18 @@ function AdminPage() {
   }, [qc]);
 
   if (loading) return null;
-  if (!isAdmin) return <p className="text-muted-foreground">Only administrators can open this page.</p>;
+  if (!isAdmin) return <p className="text-muted-foreground">{t("Only administrators can open this page.")}</p>;
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-primary">Admin center</h1>
-      <p className="text-muted-foreground">Reports from staff, intake requests from the website, and team access.</p>
+      <h1 className="text-3xl font-bold text-primary">{t("Admin center")}</h1>
+      <p className="text-muted-foreground">{t("Reports from staff, intake requests from the website, and team access.")}</p>
       <Tabs defaultValue="reports" className="mt-6">
         <TabsList>
-          <TabsTrigger value="reports">Reports inbox</TabsTrigger>
-          <TabsTrigger value="intakes">Intake requests</TabsTrigger>
-          <TabsTrigger value="staff">Staff & roles</TabsTrigger>
-          <TabsTrigger value="alerts">Email alerts</TabsTrigger>
+          <TabsTrigger value="reports">{t("Reports inbox")}</TabsTrigger>
+          <TabsTrigger value="intakes">{t("Intake requests")}</TabsTrigger>
+          <TabsTrigger value="staff">{t("Staff & roles")}</TabsTrigger>
+          <TabsTrigger value="alerts">{t("Email alerts")}</TabsTrigger>
         </TabsList>
         <TabsContent value="reports"><ReportsInbox /></TabsContent>
         <TabsContent value="intakes"><Intakes /></TabsContent>
@@ -70,6 +72,7 @@ function useProfiles() {
 }
 
 function ReportsInbox() {
+  const { t } = useLanguage();
   const qc = useQueryClient();
   const [filter, setFilter] = useState("submitted");
   const { data: profiles = [] } = useProfiles();
@@ -91,39 +94,41 @@ function ReportsInbox() {
     <div className="mt-4">
       <div className="flex flex-wrap gap-2">
         {["submitted", "reviewed", "needs changes", "all"].map((f) => (
-          <Button key={f} size="sm" variant={filter === f ? "default" : "outline"} onClick={() => setFilter(f)}>{f}</Button>
+          <Button key={f} size="sm" variant={filter === f ? "default" : "outline"} onClick={() => setFilter(f)}>{t(f)}</Button>
         ))}
       </div>
       <div className="mt-4 space-y-4">
         {list.map((r) => <ReportCard key={r.id} r={r} author={name(r.author_id)} onReview={review} />)}
-        {list.length === 0 && <p className="text-muted-foreground">Nothing here.</p>}
+        {list.length === 0 && <p className="text-muted-foreground">{t("Nothing here.")}</p>}
       </div>
     </div>
   );
 }
 
 function ReportCard({ r, author, onReview }: { r: Tables<"reports"> & { patients: { full_name: string } | null }; author: string; onReview: (id: string, s: string, f: string) => void }) {
+  const { t } = useLanguage();
   const [fb, setFb] = useState(r.admin_feedback ?? "");
   return (
     <article className="rounded-2xl border bg-card p-6">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-lg font-semibold">{r.title}</h3>
-        <Badge variant="outline">{r.report_type}</Badge>
-        {(r.priority === "high" || r.priority === "urgent") && <Badge variant="destructive">{r.priority}</Badge>}
-        <Badge variant="secondary" className="ml-auto">{r.status}</Badge>
+        <Badge variant="outline">{t(r.report_type)}</Badge>
+        {(r.priority === "high" || r.priority === "urgent") && <Badge variant="destructive">{t(r.priority)}</Badge>}
+        <Badge variant="secondary" className="ml-auto">{t(r.status)}</Badge>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">By {author} · Patient: {r.patients?.full_name ?? "General"} · {new Date(r.created_at).toLocaleString()}</p>
       <p className="mt-4 whitespace-pre-wrap text-sm">{r.content}</p>
-      <Textarea className="mt-4" rows={2} placeholder="Feedback to the staff member (optional)" value={fb} onChange={(e) => setFb(e.target.value)} />
+      <Textarea className="mt-4" rows={2} placeholder={t("Feedback to the staff member (optional)")} value={fb} onChange={(e) => setFb(e.target.value)} />
       <div className="mt-3 flex flex-wrap gap-2">
-        <Button size="sm" onClick={() => onReview(r.id, "reviewed", fb)}>Mark reviewed</Button>
-        <Button size="sm" variant="outline" onClick={() => onReview(r.id, "needs changes", fb)}>Request changes</Button>
+        <Button size="sm" onClick={() => onReview(r.id, "reviewed", fb)}>{t("Mark reviewed")}</Button>
+        <Button size="sm" variant="outline" onClick={() => onReview(r.id, "needs changes", fb)}>{t("Request changes")}</Button>
       </div>
     </article>
   );
 }
 
 function Intakes() {
+  const { t } = useLanguage();
   const qc = useQueryClient();
   const { data: rows = [] } = useQuery({
     queryKey: ["admin-intakes"],
@@ -153,7 +158,7 @@ function Intakes() {
           <summary className="flex cursor-pointer flex-wrap items-center gap-2">
             <span className="font-semibold">{i.full_name}</span>
             <span className="text-sm text-muted-foreground">{i.phone} · {new Date(i.created_at).toLocaleDateString()}</span>
-            <Badge className="ml-auto" variant={i.status === "new" ? "default" : "secondary"}>{i.status}</Badge>
+            <Badge className="ml-auto" variant={i.status === "new" ? "default" : "secondary"}>{t(i.status)}</Badge>
           </summary>
           <div className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
             {([
@@ -173,20 +178,21 @@ function Intakes() {
           }}>
             <Input name="admin_notes" placeholder="Administrative notes" defaultValue={i.admin_notes ?? ""} />
             <Input name="appointment_at" type="datetime-local" defaultValue={i.appointment_at ? i.appointment_at.slice(0, 16) : ""} />
-            <Button type="submit" size="sm">Save</Button>
+            <Button type="submit" size="sm">{t("Save")}</Button>
           </form>
           <div className="mt-3 flex gap-2">
-            <Button size="sm" variant="outline" onClick={() => toPatient(i)} disabled={i.status === "converted"}>Create patient record</Button>
-            <Button size="sm" variant="ghost" onClick={() => update(i.id, { status: "closed" })}>Close</Button>
+            <Button size="sm" variant="outline" onClick={() => toPatient(i)} disabled={i.status === "converted"}>{t("Create patient record")}</Button>
+            <Button size="sm" variant="ghost" onClick={() => update(i.id, { status: "closed" })}>{t("Close")}</Button>
           </div>
         </details>
       ))}
-      {rows.length === 0 && <p className="text-muted-foreground">No intake requests yet.</p>}
+      {rows.length === 0 && <p className="text-muted-foreground">{t("No intake requests yet.")}</p>}
     </div>
   );
 }
 
 function Staff() {
+  const { t } = useLanguage();
   const qc = useQueryClient();
   const { user } = useAuth();
   const { data: profiles = [] } = useProfiles();
@@ -205,7 +211,7 @@ function Staff() {
   return (
     <div className="mt-4 overflow-x-auto rounded-2xl border bg-card">
       <table className="w-full text-sm">
-        <thead className="bg-muted text-left"><tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Clinical identity</th><th className="p-3">Staff</th><th className="p-3">Admin</th></tr></thead>
+        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th></tr></thead>
         <tbody>
           {profiles.map((p) => (
             <tr key={p.id} className="border-t">
@@ -218,12 +224,13 @@ function Staff() {
           ))}
         </tbody>
       </table>
-      <p className="p-3 text-xs text-muted-foreground">New staff sign up on the Staff login page, then appear here for approval.</p>
+      <p className="p-3 text-xs text-muted-foreground">{t("New staff sign up on the Staff login page, then appear here for approval.")}</p>
     </div>
   );
 }
 
 function AlertSettings() {
+  const { t } = useLanguage();
   const qc = useQueryClient();
   const { data } = useQuery({
     queryKey: ["alert-settings"],
@@ -238,21 +245,21 @@ function AlertSettings() {
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast.error("Enter a valid email address"); return; }
     const { error } = await supabase.from("alert_settings").upsert({ id: 1, ...form, alert_email: email || null, updated_at: new Date().toISOString() });
     if (error) { toast.error(error.message); return; }
-    toast.success("Alert settings saved");
+    toast.success(t("Alert settings saved"));
     qc.invalidateQueries({ queryKey: ["alert-settings"] });
   };
   const box = (k: "alerts_enabled" | "alert_on_reports" | "alert_on_intakes", label: string) => (
-    <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.checked })} />{label}</label>
+    <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.checked })} />{t(label)}</label>
   );
   return (
     <div className="mt-4 max-w-xl space-y-4 rounded-2xl border bg-card p-6">
-      <p className="text-sm text-muted-foreground">Choose where new report and booking alerts are sent. Emails start once the clinic's sending domain is verified.</p>
+      <p className="text-sm text-muted-foreground">{t("Choose where new report and booking alerts are sent. Emails start once the clinic's sending domain is verified.")}</p>
       {box("alerts_enabled", "Send email alerts")}
-      <div className="space-y-1.5"><label className="text-sm font-medium" htmlFor="alert_email">Alert email address</label>
+      <div className="space-y-1.5"><label className="text-sm font-medium" htmlFor="alert_email">{t("Alert email address")}</label>
         <Input id="alert_email" type="email" value={form.alert_email} onChange={(e) => setForm({ ...form, alert_email: e.target.value })} placeholder="admin@yourclinic.com" /></div>
       {box("alert_on_reports", "Alert me when a doctor submits a report")}
       {box("alert_on_intakes", "Alert me when a new booking form arrives")}
-      <Button onClick={save}>Save settings</Button>
+      <Button onClick={save}>{t("Save settings")}</Button>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { useEffect, useState } from "react";
 import logo from "@/assets/sm-logo.png.asset.json";
 import { CLINIC } from "@/lib/clinic";
@@ -5,6 +6,7 @@ import { CLINIC } from "@/lib/clinic";
 const SEEN_KEY = "sm-intro-seen";
 
 export function SiteIntro() {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
@@ -41,7 +43,7 @@ export function SiteIntro() {
         </div>
       </div>
       <p className="liquid-intro-text mt-8 font-display text-xs font-bold uppercase text-primary-foreground sm:text-sm">
-        {CLINIC.tagline}
+        {t(CLINIC.tagline)}
       </p>
     </div>
   );

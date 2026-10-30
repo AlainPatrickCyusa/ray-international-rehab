@@ -11,3 +11,4 @@
 
 - Doctor identity is editable independently of team approval; clinical records and private patient documents require team access enforced by database policies.
 - Medical uploads use a private patient-documents bucket with patient-ID folders and temporary signed download links; never expose public patient document URLs.
+- Website language is provided by a shared React language context and static translation catalog; translate display labels only, never stored identifiers or patient-authored clinical content.

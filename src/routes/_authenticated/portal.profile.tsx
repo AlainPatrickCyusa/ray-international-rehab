@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_authenticated/portal/profile")({
 });
 
 function ProfilePage() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const qc = useQueryClient();
   const save = useServerFn(saveDoctor);
@@ -37,17 +39,17 @@ function ProfilePage() {
       return result.data;
     },
   });
-  if (isPending) return <p>Loading identity…</p>;
+  if (isPending) return <p>{t("Loading identity…")}</p>;
   if (error) return <p role="alert">Your identity could not be loaded. Please refresh and try again.</p>;
   return <section className="max-w-2xl">
-    <h1 className="text-3xl font-bold text-primary">My clinical identity</h1>
+    <h1 className="text-3xl font-bold text-primary">{t("My clinical identity")}</h1>
     <p className="mt-2 text-muted-foreground">{user?.email}</p>
     <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={async (e) => {
       e.preventDefault();
       const parsed = doctorSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget).entries()));
       if (!parsed.success) { toast.error(parsed.error.issues[0]?.message); return; }
       setBusy(true);
-      try { await save({ data: parsed.data }); await qc.invalidateQueries({ queryKey: ["my-profile"] }); await qc.invalidateQueries({ queryKey: ["profiles"] }); toast.success("Clinical identity saved"); }
+      try { await save({ data: parsed.data }); await qc.invalidateQueries({ queryKey: ["my-profile"] }); await qc.invalidateQueries({ queryKey: ["profiles"] }); toast.success(t("Clinical identity saved")); }
       catch (err) { toast.error(err instanceof Error ? err.message : "Unable to save identity"); }
       finally { setBusy(false); }
     }}>
@@ -55,9 +57,9 @@ function ProfilePage() {
         ["full_name", "Full name", profile?.full_name], ["job_title", "Professional title", profile?.job_title],
         ["specialty", "Specialty", profile?.specialty], ["license_number", "Registration / license number", profile?.license_number],
         ["phone", "Work phone", profile?.phone],
-      ] as const).map(([name, label, value]) => <div key={name} className="space-y-2"><Label htmlFor={name}>{label}</Label><Input id={name} name={name} defaultValue={value ?? ""} required={name === "full_name"} /></div>)}
-      <div className="space-y-2 sm:col-span-2"><Label htmlFor="qualifications">Qualifications and clinical experience</Label><Textarea id="qualifications" name="qualifications" rows={5} maxLength={2000} defaultValue={profile?.qualifications ?? ""} /></div>
-      <Button type="submit" disabled={busy} className="justify-self-start">{busy ? "Saving…" : "Save identity"}</Button>
+      ] as const).map(([name, label, value]) => <div key={name} className="space-y-2"><Label htmlFor={name}>{t(label)}</Label><Input id={name} name={name} defaultValue={value ?? ""} required={name === "full_name"} /></div>)}
+      <div className="space-y-2 sm:col-span-2"><Label htmlFor="qualifications">{t("Qualifications and clinical experience")}</Label><Textarea id="qualifications" name="qualifications" rows={5} maxLength={2000} defaultValue={profile?.qualifications ?? ""} /></div>
+      <Button type="submit" disabled={busy} className="justify-self-start">{busy ? t("Saving…") : t("Save identity")}</Button>
     </form>
   </section>;
 }
