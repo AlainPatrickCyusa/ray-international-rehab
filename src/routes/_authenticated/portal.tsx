@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound } from "lucide-react";
 import logo from "@/assets/sm-logo.png.asset.json";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/portal")({
 });
 
 function PortalLayout() {
+  const { t } = useLanguage();
   const { user, isAdmin, isTeam, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -47,27 +49,27 @@ function PortalLayout() {
             <Link key={l.to} to={l.to} activeOptions={{ exact: "exact" in l }}
               className="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/75 hover:bg-sidebar-accent"
               activeProps={{ className: "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary" }}>
-              <l.icon className="h-4 w-4" /> {l.label}
+              <l.icon className="h-4 w-4" /> {t(l.label)}
             </Link>
           ))}
         </nav>
-        <div className="px-3 pb-3"><Button asChild variant="outline" className="w-full justify-start"><Link to="/portal/profile"><UserRound className="mr-2 h-4 w-4" />My clinical identity</Link></Button></div>
+        <div className="px-3 pb-3"><Button asChild variant="outline" className="w-full justify-start"><Link to="/portal/profile"><UserRound className="mr-2 h-4 w-4" />{t("My clinical identity")}</Link></Button></div>
         <div className="hidden p-4 lg:absolute lg:bottom-0 lg:block lg:w-full">
           <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
-          <p className="text-xs font-semibold text-brand-green">{isAdmin ? "Administrator" : isTeam ? "Clinical staff" : "Pending access"}</p>
-          <Button variant="outline" size="sm" className="mt-3 w-full" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />Sign out</Button>
+          <p className="text-xs font-semibold text-brand-green">{isAdmin ? t("Administrator") : isTeam ? t("Clinical staff") : t("Pending access")}</p>
+          <Button variant="outline" size="sm" className="mt-3 w-full" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />{t("Sign out")}</Button>
         </div>
       </aside>
       <main className="p-4 sm:p-8">
-        <div className="mb-4 flex justify-end lg:hidden"><Button variant="outline" size="sm" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />Sign out</Button></div>
+        <div className="mb-4 flex justify-end lg:hidden"><Button variant="outline" size="sm" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />{t("Sign out")}</Button></div>
         {loading ? (
-          <p className="text-muted-foreground">Loading…</p>
+          <p className="text-muted-foreground">{t("Loading…")}</p>
         ) : isTeam || location.pathname === "/portal/profile" ? (
           <Outlet />
         ) : (
           <div className="mx-auto mt-20 max-w-lg rounded-2xl border bg-card p-10 text-center">
             <Clock className="mx-auto h-12 w-12 text-brand-green" />
-            <h1 className="mt-4 text-2xl font-bold">Awaiting approval</h1>
+            <h1 className="mt-4 text-2xl font-bold">{t("Awaiting approval")}</h1>
             <p className="mt-2 text-muted-foreground">Your account ({user?.email}) has been created. An administrator must grant you staff access before you can view patients and submit reports.</p>
           </div>
         )}

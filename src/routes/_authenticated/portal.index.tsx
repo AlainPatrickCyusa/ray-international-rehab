@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { FileText, Inbox, Users, CheckCircle2 } from "lucide-react";
@@ -21,6 +22,7 @@ function count(table: "patients" | "reports" | "intake_submissions", filter?: [s
 }
 
 function Overview() {
+  const { t } = useLanguage();
   const { user, isAdmin } = useAuth();
   const { data } = useQuery({
     queryKey: ["overview", user?.id, isAdmin],
@@ -41,22 +43,22 @@ function Overview() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-primary">Welcome back</h1>
+      <h1 className="text-3xl font-bold text-primary">{t("Welcome back")}</h1>
       <p className="text-muted-foreground">{user?.email}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-2xl border bg-card p-6">
+          <div key={t(c.label)} className="rounded-2xl border bg-card p-6">
             <c.icon className="h-6 w-6 text-brand-green" />
             <p className="mt-4 text-3xl font-bold">{c.value ?? "–"}</p>
-            <p className="text-sm text-muted-foreground">{c.label}</p>
+            <p className="text-sm text-muted-foreground">{t(c.label)}</p>
           </div>
         ))}
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild variant="outline"><Link to="/portal/profile">Complete my identity</Link></Button>
-        <Button asChild><Link to="/portal/patients">Record a patient</Link></Button>
-        <Button asChild variant="outline"><Link to="/portal/reports">Write a report</Link></Button>
-        {isAdmin && <Button asChild variant="secondary"><Link to="/portal/admin">Open admin center</Link></Button>}
+        <Button asChild variant="outline"><Link to="/portal/profile">{t("Complete my identity")}</Link></Button>
+        <Button asChild><Link to="/portal/patients">{t("Record a patient")}</Link></Button>
+        <Button asChild variant="outline"><Link to="/portal/reports">{t("Write a report")}</Link></Button>
+        {isAdmin && <Button asChild variant="secondary"><Link to="/portal/admin">{t("Open admin center")}</Link></Button>}
       </div>
     </div>
   );
