@@ -20,11 +20,12 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 text-sm">
           <Link to="/services" className="hover:underline">{t("Our services")}</Link>
           <Link to="/about" className="hover:underline">{t("About & founder")}</Link>
+          <Link to="/fees" className="hover:underline">{t("Fees")}</Link>
           <Link to="/contact" className="hover:underline">{t("Book an appointment")}</Link>
         </div>
       </div>
       <div className="border-t border-current/15 py-4 text-center text-xs opacity-75">
-        © {new Date().getFullYear()} {CLINIC.name}. All rights reserved.<Link to="/auth" aria-label={t("Team access")} className="ml-3 opacity-60 hover:opacity-100">{t("Team access")}</Link>
+        © {new Date().getFullYear()} {CLINIC.name}. {t("All rights reserved.")}<Link to="/auth" aria-label={t("Team access")} className="ml-3 opacity-60 hover:opacity-100">{t("Team access")}</Link>
       </div>
     </footer>
   );
