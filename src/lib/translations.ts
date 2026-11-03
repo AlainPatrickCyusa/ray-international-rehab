@@ -1464,7 +1464,6 @@ export const translations: Record<string, readonly [string, string]> = {
     "Abakozi bashya biyandikisha ku rupapuro rwo kwinjira bakagaragara hano kugira ngo bemezwe."
   ],
   "Fees": ["Tarifs", "Ibiciro"],
-  "All rights reserved.": ["Tous droits réservés.", "Uburenganzira bwose burasigasiwe."],
   "Please try again, or call us at": ["Veuillez réessayer ou appelez-nous au", "Ongera ugerageze, cyangwa uduhamagare kuri"],
   "Fees structure": ["Structure des tarifs", "Imiterere y'ibiciro"],
   "Home intervention fees 2026–2027": ["Tarifs des interventions à domicile 2026–2027", "Ibiciro by'ubuvuzi bukorerwa mu rugo 2026–2027"],
