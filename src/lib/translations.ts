@@ -1462,5 +1462,29 @@ export const translations: Record<string, readonly [string, string]> = {
   "New staff sign up on the Staff login page, then appear here for approval.": [
     "Les nouveaux employés s’inscrivent sur la page de connexion et apparaissent ici pour approbation.",
     "Abakozi bashya biyandikisha ku rupapuro rwo kwinjira bakagaragara hano kugira ngo bemezwe."
-  ]
+  ],
+  "Fees": ["Tarifs", "Ibiciro"],
+  "Please try again, or call us at": ["Veuillez réessayer ou appelez-nous au", "Ongera ugerageze, cyangwa uduhamagare kuri"],
+  "Fees structure": ["Structure des tarifs", "Imiterere y'ibiciro"],
+  "Home intervention fees 2026–2027": ["Tarifs des interventions à domicile 2026–2027", "Ibiciro by'ubuvuzi bukorerwa mu rugo 2026–2027"],
+  "Download the official PDF": ["Télécharger le PDF officiel", "Kuramo PDF yemewe"],
+  "1. Initial assessment and registration": ["1. Évaluation initiale et inscription", "1. Isuzuma ry'ibanze no kwiyandikisha"],
+  "Service": ["Service", "Serivisi"],
+  "Fee (RWF)": ["Tarif (RWF)", "Igiciro (RWF)"],
+  "Initial rehabilitation assessment": ["Évaluation initiale de réadaptation", "Isuzuma ry'ibanze ry'ubugororangingo"],
+  "Client registration and documentation": ["Inscription et dossier du client", "Kwandika umukiriya n'inyandiko"],
+  "Included": ["Inclus", "Birimo"],
+  "Total assessment and registration fee": ["Total évaluation et inscription", "Igiteranyo cy'isuzuma no kwiyandikisha"],
+  "This fee is payable once, upon enrolment, before the intervention programme starts.": ["Ces frais sont payables une seule fois, à l'inscription, avant le début du programme.", "Aya mafaranga yishyurwa rimwe gusa, mu kwiyandikisha, mbere y'uko gahunda itangira."],
+  "2. Termly home-based rehabilitation fees": ["2. Frais trimestriels de réadaptation à domicile", "2. Ibiciro by'igihembwe by'ubugororangingo mu rugo"],
+  "Term": ["Trimestre", "Igihembwe"],
+  "Intervention fee (RWF)": ["Frais d'intervention (RWF)", "Igiciro cy'ubuvuzi (RWF)"],
+  "Term 1": ["Trimestre 1", "Igihembwe cya 1"],
+  "Term 2": ["Trimestre 2", "Igihembwe cya 2"],
+  "Term 3": ["Trimestre 3", "Igihembwe cya 3"],
+  "Term 4": ["Trimestre 4", "Igihembwe cya 4"],
+  "Total annual intervention fees": ["Total annuel des interventions", "Igiteranyo cy'umwaka"],
+  "Payment options": ["Modalités de paiement", "Uburyo bwo kwishyura"],
+  "Monthly and termly instalments are accepted. A 2% discount applies to qualifying half-payment arrangements, and a 5% discount applies to full advance payment of the annual intervention fees.": ["Les paiements mensuels et trimestriels sont acceptés. Une remise de 2 % s'applique aux paiements de moitié admissibles et de 5 % au paiement anticipé intégral des frais annuels.", "Kwishyura buri kwezi cyangwa buri gihembwe biremewe. Hagabanywaho 2% ku kwishyura igice cyemewe, na 5% ku kwishyura mbere amafaranga yose y'umwaka."],
+  "Clinic account": ["Compte de la clinique", "Konti y'ivuriro"]
 };

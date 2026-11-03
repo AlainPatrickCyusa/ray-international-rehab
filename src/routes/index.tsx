@@ -1,4 +1,5 @@
 import { useLanguage } from "@/components/language-provider";
+import { SiteIntro } from "@/components/site-intro";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, HeartHandshake, Award, Handshake, Sparkles, Phone } from "lucide-react";
 import founderImg from "@/assets/founder-suit.jpg";
@@ -32,6 +33,7 @@ function Index() {
   const { t } = useLanguage();
   return (
     <>
+      <SiteIntro />
       <SiteHeader />
       <main>
         <section className="relative overflow-hidden">
