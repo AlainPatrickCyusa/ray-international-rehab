@@ -1486,7 +1486,7 @@ export const translations: Record<string, readonly [string, string]> = {
   "Total annual intervention fees": ["Total annuel des interventions", "Igiteranyo cy'umwaka"],
   "Payment options": ["Modalités de paiement", "Uburyo bwo kwishyura"],
   "Monthly and termly instalments are accepted. A 2% discount applies to qualifying half-payment arrangements, and a 5% discount applies to full advance payment of the annual intervention fees.": ["Les paiements mensuels et trimestriels sont acceptés. Une remise de 2 % s'applique aux paiements de moitié admissibles et de 5 % au paiement anticipé intégral des frais annuels.", "Kwishyura buri kwezi cyangwa buri gihembwe biremewe. Hagabanywaho 2% ku kwishyura igice cyemewe, na 5% ku kwishyura mbere amafaranga yose y'umwaka."],
-  "Clinic account": ["Compte de la clinique", "Konti y'ivuriro"]
+  "Clinic account": ["Compte de la clinique", "Konti y'ivuriro"],
   "Announcements": ["Annonces", "Amatangazo"],
   "Clinic news and notices": ["Actualités et avis de la clinique", "Amakuru n'amatangazo by'ivuriro"],
   "Post a new announcement": ["Publier une nouvelle annonce", "Shyiraho itangazo rishya"],
