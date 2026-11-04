@@ -29,6 +29,13 @@
       "when": 1793124348433,
       "tag": "0003_report_drafts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793797881296,
+      "tag": "0004_announcements",
+      "breakpoints": true
     }
   ]
 }
