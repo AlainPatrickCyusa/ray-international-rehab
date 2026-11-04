@@ -20,7 +20,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 text-sm">
           <Link to="/services" className="hover:underline">{t("Our services")}</Link>
           <Link to="/about" className="hover:underline">{t("About & founder")}</Link>
-          <Link to="/fees" className="hover:underline">{t("Fees")}</Link>
+          <Link to="/announcements" className="hover:underline">{t("Announcements")}</Link>
           <Link to="/contact" className="hover:underline">{t("Book an appointment")}</Link>
         </div>
       </div>

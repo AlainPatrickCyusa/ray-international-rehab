@@ -1,0 +1,3 @@
+CREATE POLICY "anyone reads announcement files" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'announcements');
+CREATE POLICY "admin uploads announcement files" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'announcements' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "admin deletes announcement files" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'announcements' AND public.has_role(auth.uid(), 'admin'));
