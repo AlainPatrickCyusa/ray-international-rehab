@@ -43,6 +43,13 @@
       "when": 1793797907496,
       "tag": "0005_announcement_files",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793902927570,
+      "tag": "0006_staff_codes_and_clinic_admin",
+      "breakpoints": true
     }
   ]
 }
