@@ -38,11 +38,9 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
-          {user && (
-            <Button asChild className="hidden sm:inline-flex">
-              <Link to="/portal">{t("Staff portal")}</Link>
-            </Button>
-          )}
+          <Button asChild className="hidden sm:inline-flex">
+            {user ? <Link to="/portal">{t("Clinical workspace")}</Link> : <Link to="/auth">{t("Doctor login")}</Link>}
+          </Button>
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label={t("Menu")}>
             {open ? <X /> : <Menu />}
           </Button>
@@ -53,9 +51,9 @@ export function SiteHeader() {
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-medium">{t(n.label)}</Link>
           ))}
-          {user && (
-            <Link to="/portal" onClick={() => setOpen(false)} className="py-2 font-medium text-primary">{t("Staff portal")}</Link>
-          )}
+          {user
+            ? <Link to="/portal" onClick={() => setOpen(false)} className="py-2 font-medium text-primary">{t("Clinical workspace")}</Link>
+            : <Link to="/auth" onClick={() => setOpen(false)} className="py-2 font-medium text-primary">{t("Doctor login")}</Link>}
         </nav>
       )}
     </header>

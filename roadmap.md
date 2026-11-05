@@ -7,4 +7,4 @@
 - [ ] Connect and verify report email alerts (blocked: clinic-owned sending domain not configured).
 - [x] Announcements section (replaces Fees) with admin uploads and AI helper.
 - [x] Fees page with downloadable PDF.
-- [ ] Staff email sign-in with admin-issued verification codes (waiting: database still starting up).
+- [x] Admin issues doctor login credentials; visible Doctor login button; clinical workspace.

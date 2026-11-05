@@ -43,6 +43,7 @@ function PortalLayout() {
           <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="SM Rehab" className="h-10" /></Link>
           <ThemeToggle />
         </div>
+        <div className="px-4 pb-2"><p className="text-sm font-bold text-primary">{t("SM Clinical Workspace")}</p><p className="text-xs text-muted-foreground">{t("Patients, reports and files")}</p></div>
         <div className="px-4 pb-4"><LanguageSwitcher /></div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col">
           {isTeam && links.map((l) => (
