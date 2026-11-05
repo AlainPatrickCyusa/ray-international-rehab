@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import type { Tables } from "@/integrations/supabase/types";
+import { useServerFn } from "@tanstack/react-start";
+import { createDoctorAccount, resetDoctorPassword, doctorAccountSchema } from "@/lib/staff.functions";
 
 export const Route = createFileRoute("/_authenticated/portal/admin")({
   head: () => ({ meta: [
@@ -208,10 +210,33 @@ function Staff() {
     if (res.error) { toast.error(res.error.message); return; }
     qc.invalidateQueries({ queryKey: ["all-roles"] });
   };
+  const resetFn = useServerFn(resetDoctorPassword);
+  const [issued, setIssued] = useState<{ email: string; password: string } | null>(null);
+  const reset = async (uid: string, email: string | null) => {
+    if (!confirm(t("Give this doctor a new temporary password?"))) return;
+    try { const r = await resetFn({ data: { userId: uid } }); setIssued({ email: email ?? "", password: r.password }); }
+    catch (e) { toast.error((e as Error).message); }
+  };
   return (
-    <div className="mt-4 overflow-x-auto rounded-2xl border bg-card">
+    <div className="mt-4 space-y-4">
+    <CreateDoctor onIssued={(c) => { setIssued(c); qc.invalidateQueries({ queryKey: ["profiles"] }); qc.invalidateQueries({ queryKey: ["all-roles"] }); }} />
+    {issued && (
+      <div className="rounded-2xl border-2 border-brand-green bg-card p-5">
+        <p className="font-semibold text-primary">{t("Doctor login credentials")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t("Copy these now and give them to the doctor. The password is shown only once.")}</p>
+        <div className="mt-3 grid gap-1 rounded-lg bg-muted p-3 font-mono text-sm">
+          <span>{t("Email")}: {issued.email}</span><span>{t("Password")}: {issued.password}</span>
+          <span>{t("Sign in at")}: {typeof window !== "undefined" ? window.location.origin : ""}/auth</span>
+        </div>
+        <div className="mt-3 flex gap-2">
+          <Button size="sm" onClick={() => { navigator.clipboard.writeText(`Email: ${issued.email}\nPassword: ${issued.password}\nSign in: ${window.location.origin}/auth`); toast.success(t("Copied")); }}>{t("Copy")}</Button>
+          <Button size="sm" variant="outline" onClick={() => setIssued(null)}>{t("Done")}</Button>
+        </div>
+      </div>
+    )}
+    <div className="overflow-x-auto rounded-2xl border bg-card">
       <table className="w-full text-sm">
-        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th></tr></thead>
+        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th><th className="p-3">{t("Password")}</th></tr></thead>
         <tbody>
           {profiles.map((p) => (
             <tr key={p.id} className="border-t">
@@ -220,12 +245,48 @@ function Staff() {
               <td className="p-3"><p>{[p.job_title, p.specialty].filter(Boolean).join(" · ") || "Not completed"}</p><p className="text-xs text-muted-foreground">{p.license_number}</p><p className="max-w-sm whitespace-pre-wrap text-xs">{p.qualifications}</p></td>
               <td className="p-3"><input type="checkbox" checked={has(p.id, "staff")} onChange={() => toggle(p.id, "staff")} /></td>
               <td className="p-3"><input type="checkbox" checked={has(p.id, "admin")} disabled={p.id === user?.id} onChange={() => toggle(p.id, "admin")} /></td>
+              <td className="p-3">{p.id !== user?.id && <Button size="sm" variant="outline" onClick={() => reset(p.id, p.email)}>{t("Reset")}</Button>}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="p-3 text-xs text-muted-foreground">{t("New staff sign up on the Staff login page, then appear here for approval.")}</p>
+      <p className="p-3 text-xs text-muted-foreground">{t("Doctors you create get access right away. People who request access themselves appear here for approval.")}</p>
     </div>
+    </div>
+  );
+}
+
+function CreateDoctor({ onIssued }: { onIssued: (c: { email: string; password: string }) => void }) {
+  const { t } = useLanguage();
+  const createFn = useServerFn(createDoctorAccount);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const parsed = doctorAccountSchema.safeParse({
+      email: fd.get("email"), full_name: fd.get("full_name"), job_title: fd.get("job_title") ?? "", role: fd.get("role") === "admin" ? "admin" : "staff",
+    });
+    if (!parsed.success) { toast.error(t(parsed.error.issues[0]?.message ?? "Check the form")); return; }
+    setBusy(true);
+    try { const r = await createFn({ data: parsed.data }); onIssued(r); form.reset(); toast.success(t("Doctor account created")); }
+    catch (err) { toast.error((err as Error).message); }
+    finally { setBusy(false); }
+  };
+  return (
+    <form onSubmit={submit} className="rounded-2xl border bg-card p-5">
+      <p className="font-semibold text-primary">{t("Create doctor login")}</p>
+      <p className="text-sm text-muted-foreground">{t("The doctor gets an email and password to use in the clinical workspace.")}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Input name="full_name" placeholder={t("Full name")} required />
+        <Input name="email" type="email" placeholder={t("Email")} required />
+        <Input name="job_title" placeholder={t("Job title")} />
+        <select name="role" className="h-10 rounded-md border bg-background px-3 text-sm">
+          <option value="staff">{t("Doctor / staff")}</option><option value="admin">{t("Administrator")}</option>
+        </select>
+      </div>
+      <Button type="submit" className="mt-4" disabled={busy}>{busy ? t("Please wait…") : t("Create login")}</Button>
+    </form>
   );
 }
 
