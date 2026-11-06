@@ -72,7 +72,7 @@ function PortalLayout() {
           <div className="mx-auto mt-20 max-w-lg rounded-2xl border bg-card p-10 text-center">
             <Clock className="mx-auto h-12 w-12 text-brand-green" />
             <h1 className="mt-4 text-2xl font-bold">{t("Awaiting approval")}</h1>
-            <p className="mt-2 text-muted-foreground">Your account ({user?.email}) has been created. An administrator must grant you staff access before you can view patients and submit reports.</p>
+            <p className="mt-2 text-muted-foreground">{t("Your account has been created. An administrator must grant you staff access before you can view patients and submit reports.")} ({user?.email})</p>
           </div>
         )}
       </main>

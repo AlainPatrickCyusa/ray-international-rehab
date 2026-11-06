@@ -40,7 +40,7 @@ function ProfilePage() {
     },
   });
   if (isPending) return <p>{t("Loading identity…")}</p>;
-  if (error) return <p role="alert">Your identity could not be loaded. Please refresh and try again.</p>;
+  if (error) return <p role="alert">{t("Your identity could not be loaded. Please refresh and try again.")}</p>;
   return <section className="max-w-2xl">
     <h1 className="text-3xl font-bold text-primary">{t("My clinical identity")}</h1>
     <p className="mt-2 text-muted-foreground">{user?.email}</p>
