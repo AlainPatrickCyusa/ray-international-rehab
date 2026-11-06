@@ -5,6 +5,8 @@ import ReactMarkdown from "react-markdown";
 import { HeartHandshake, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
 
 export function AiHelper() {
   const { t, language } = useLanguage();
@@ -13,8 +15,16 @@ export function AiHelper() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const { messages, sendMessage, status, error } = useChat({
-    transport: new DefaultChatTransport({ api: "/api/chat", body: () => ({ language }) }),
+    transport: new DefaultChatTransport({
+      api: "/api/chat",
+      body: () => ({ language }),
+      headers: async (): Promise<Record<string, string>> => {
+        const { data } = await supabase.auth.getSession();
+        return data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {};
+      },
+    }),
   });
+  const { user } = useAuth();
   const busy = status === "submitted" || status === "streaming";
 
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [messages, status]);
@@ -26,6 +36,8 @@ export function AiHelper() {
     sendMessage({ text });
     setInput("");
   };
+
+  if (!user) return null;
 
   if (!open) {
     return (
