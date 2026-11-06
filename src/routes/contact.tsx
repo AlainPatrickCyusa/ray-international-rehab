@@ -114,7 +114,7 @@ function ContactPage() {
     raw["consent"] = fd.get("consent") === "on";
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
+      toast.error(t(parsed.error.issues[0]?.message ?? "Invalid input"));
       return;
     }
     const support_areas = fd.getAll("support_areas").map(String).slice(0, 20);

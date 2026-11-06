@@ -32,11 +32,11 @@ function AdminPage() {
     const ch = supabase
       .channel("admin-inbox")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "reports" }, () => {
-        toast.info("New report received");
+        toast.info(t("New report received"));
         qc.invalidateQueries({ queryKey: ["admin-reports"] });
       })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "intake_submissions" }, () => {
-        toast.info("New intake request received");
+        toast.info(t("New intake request received"));
         qc.invalidateQueries({ queryKey: ["admin-intakes"] });
       })
       .subscribe();
@@ -88,7 +88,7 @@ function ReportsInbox() {
   const review = async (id: string, status: string, admin_feedback: string) => {
     const { error } = await supabase.from("reports").update({ status, admin_feedback: admin_feedback || null, reviewed_at: new Date().toISOString() }).eq("id", id);
     if (error) { toast.error(error.message); return; }
-    toast.success("Report updated");
+    toast.success(t("Report updated"));
     qc.invalidateQueries({ queryKey: ["admin-reports"] });
   };
 
@@ -139,7 +139,7 @@ function Intakes() {
   const update = async (id: string, patch: Partial<Tables<"intake_submissions">>) => {
     const { error } = await supabase.from("intake_submissions").update(patch).eq("id", id);
     if (error) { toast.error(error.message); return; }
-    toast.success("Saved");
+    toast.success(t("Saved"));
     qc.invalidateQueries({ queryKey: ["admin-intakes"] });
   };
   const toPatient = async (i: Tables<"intake_submissions">) => {
@@ -150,7 +150,7 @@ function Intakes() {
     });
     if (error) { toast.error(error.message); return; }
     await update(i.id, { status: "converted" });
-    toast.success("Patient record created");
+    toast.success(t("Patient record created"));
   };
 
   return (
@@ -178,7 +178,7 @@ function Intakes() {
             const at = String(fd.get("appointment_at") || "");
             update(i.id, { admin_notes: String(fd.get("admin_notes") || "") || null, appointment_at: at ? new Date(at).toISOString() : null, status: at ? "scheduled" : i.status === "new" ? "contacted" : i.status });
           }}>
-            <Input name="admin_notes" placeholder="Administrative notes" defaultValue={i.admin_notes ?? ""} />
+            <Input name="admin_notes" placeholder={t("Administrative notes")} defaultValue={i.admin_notes ?? ""} />
             <Input name="appointment_at" type="datetime-local" defaultValue={i.appointment_at ? i.appointment_at.slice(0, 16) : ""} />
             <Button type="submit" size="sm">{t("Save")}</Button>
           </form>
@@ -303,7 +303,7 @@ function AlertSettings() {
   }, [data]);
   const save = async () => {
     const email = form.alert_email.trim();
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast.error("Enter a valid email address"); return; }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast.error(t("Enter a valid email address")); return; }
     const { error } = await supabase.from("alert_settings").upsert({ id: 1, ...form, alert_email: email || null, updated_at: new Date().toISOString() });
     if (error) { toast.error(error.message); return; }
     toast.success(t("Alert settings saved"));

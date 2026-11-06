@@ -60,7 +60,7 @@ function ReportsPage() {
 
   const save = async (status: "draft" | "submitted") => {
     const parsed = (status === "draft" ? draftReportSchema : sendReportSchema).safeParse(form);
-    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Invalid input"); return; }
+    if (!parsed.success) { toast.error(t(parsed.error.issues[0]?.message ?? "Invalid input")); return; }
     setBusy(true);
     const row = { ...parsed.data, status };
     const { error } = editingId
