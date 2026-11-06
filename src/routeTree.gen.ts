@@ -21,6 +21,7 @@ import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
 import { Route as AuthenticatedPortalAdminRouteImport } from './routes/_authenticated/portal.admin'
+import { Route as AuthenticatedPortalMessagesRouteImport } from './routes/_authenticated/portal.messages'
 import { Route as AuthenticatedPortalPatientsRouteImport } from './routes/_authenticated/portal.patients'
 import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authenticated/portal.profile'
 import { Route as AuthenticatedPortalReportsRouteImport } from './routes/_authenticated/portal.reports'
@@ -86,6 +87,12 @@ const AuthenticatedPortalAdminRoute =
     path: '/admin',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
+const AuthenticatedPortalMessagesRoute =
+  AuthenticatedPortalMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 const AuthenticatedPortalPatientsRoute =
   AuthenticatedPortalPatientsRouteImport.update({
     id: '/patients',
@@ -116,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/portal': typeof AuthenticatedPortalRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/portal/admin': typeof AuthenticatedPortalAdminRoute
+  '/portal/messages': typeof AuthenticatedPortalMessagesRoute
   '/portal/patients': typeof AuthenticatedPortalPatientsRoute
   '/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/portal/reports': typeof AuthenticatedPortalReportsRoute
@@ -131,6 +139,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/api/chat': typeof ApiChatRoute
   '/portal/admin': typeof AuthenticatedPortalAdminRoute
+  '/portal/messages': typeof AuthenticatedPortalMessagesRoute
   '/portal/patients': typeof AuthenticatedPortalPatientsRoute
   '/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/portal/reports': typeof AuthenticatedPortalReportsRoute
@@ -149,6 +158,7 @@ export interface FileRoutesById {
   '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/_authenticated/portal/admin': typeof AuthenticatedPortalAdminRoute
+  '/_authenticated/portal/messages': typeof AuthenticatedPortalMessagesRoute
   '/_authenticated/portal/patients': typeof AuthenticatedPortalPatientsRoute
   '/_authenticated/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/_authenticated/portal/reports': typeof AuthenticatedPortalReportsRoute
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/portal'
     | '/api/chat'
     | '/portal/admin'
+    | '/portal/messages'
     | '/portal/patients'
     | '/portal/profile'
     | '/portal/reports'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/api/chat'
     | '/portal/admin'
+    | '/portal/messages'
     | '/portal/patients'
     | '/portal/profile'
     | '/portal/reports'
@@ -199,6 +211,7 @@ export interface FileRouteTypes {
     | '/_authenticated/portal'
     | '/api/chat'
     | '/_authenticated/portal/admin'
+    | '/_authenticated/portal/messages'
     | '/_authenticated/portal/patients'
     | '/_authenticated/portal/profile'
     | '/_authenticated/portal/reports'
@@ -303,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalAdminRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
+    '/_authenticated/portal/messages': {
+      id: '/_authenticated/portal/messages'
+      path: '/messages'
+      fullPath: '/portal/messages'
+      preLoaderRoute: typeof AuthenticatedPortalMessagesRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
     '/_authenticated/portal/patients': {
       id: '/_authenticated/portal/patients'
       path: '/patients'
@@ -329,6 +349,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedPortalRouteChildren {
   AuthenticatedPortalAdminRoute: typeof AuthenticatedPortalAdminRoute
+  AuthenticatedPortalMessagesRoute: typeof AuthenticatedPortalMessagesRoute
   AuthenticatedPortalPatientsRoute: typeof AuthenticatedPortalPatientsRoute
   AuthenticatedPortalProfileRoute: typeof AuthenticatedPortalProfileRoute
   AuthenticatedPortalReportsRoute: typeof AuthenticatedPortalReportsRoute
@@ -337,6 +358,7 @@ interface AuthenticatedPortalRouteChildren {
 
 const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
   AuthenticatedPortalAdminRoute: AuthenticatedPortalAdminRoute,
+  AuthenticatedPortalMessagesRoute: AuthenticatedPortalMessagesRoute,
   AuthenticatedPortalPatientsRoute: AuthenticatedPortalPatientsRoute,
   AuthenticatedPortalProfileRoute: AuthenticatedPortalProfileRoute,
   AuthenticatedPortalReportsRoute: AuthenticatedPortalReportsRoute,

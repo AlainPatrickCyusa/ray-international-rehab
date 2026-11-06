@@ -1525,4 +1525,12 @@ export const translations: Record<string, readonly [string, string]> = {
   "Reset": ["Réinitialiser", "Hindura"],
   "Give this doctor a new temporary password?": ["Donner un nouveau mot de passe temporaire à ce médecin ?", "Guha uyu muganga ijambo ry'ibanga rishya?"],
   "Doctors you create get access right away. People who request access themselves appear here for approval.": ["Les médecins que vous créez ont accès immédiatement. Les demandes d'accès apparaissent ici pour approbation.", "Abaganga ukoze bahita binjira. Abasaba kwinjira ubwabo bagaragara hano ngo wemeze."],
+  "Messages": ["Messages", "Ubutumwa"],
+  "Whole team": ["Toute l'équipe", "Itsinda ryose"],
+  "Private messages": ["Messages privés", "Ubutumwa bwihariye"],
+  "Staff member": ["Membre du personnel", "Umukozi"],
+  "No messages yet. Say hello!": ["Aucun message pour l'instant. Dites bonjour !", "Nta butumwa buraza. Vuga muraho!"],
+  "You": ["Vous", "Wowe"],
+  "Write a message…": ["Écrire un message…", "Andika ubutumwa…"],
+  "Message is too long": ["Le message est trop long", "Ubutumwa ni burebure cyane"],
 };

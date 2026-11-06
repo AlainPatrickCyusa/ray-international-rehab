@@ -1,6 +1,6 @@
 import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
-import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound } from "lucide-react";
+import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound, MessageSquare, Megaphone } from "lucide-react";
 import logo from "@/assets/sm-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -33,7 +33,8 @@ function PortalLayout() {
     { to: "/portal", label: "Overview", icon: LayoutDashboard, exact: true },
     { to: "/portal/patients", label: "Patients", icon: Users },
     { to: "/portal/reports", label: "My reports", icon: FileText },
-    ...(isAdmin ? [{ to: "/portal/admin", label: "Admin center", icon: ShieldCheck }] : []),
+    { to: "/portal/messages", label: "Messages", icon: MessageSquare },
+    ...(isAdmin ? [{ to: "/portal/admin", label: "Admin center", icon: ShieldCheck }, { to: "/announcements", label: "Announcements", icon: Megaphone }] : []),
   ] as const;
 
   return (
