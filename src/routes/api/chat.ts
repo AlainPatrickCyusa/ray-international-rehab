@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/chat")({
         if (!apiKey) return Response.json({ error: "AI helper is not configured" }, { status: 500 });
         const body = (await request.json().catch(() => ({}))) as { messages?: unknown; language?: unknown };
         const messages = sanitize(body.messages);
-        if (!messages.length || messages[messages.length - 1].role !== "user") return Response.json({ error: "No message" }, { status: 400 });
+        if (!messages.length || messages[messages.length - 1]?.role !== "user") return Response.json({ error: "No message" }, { status: 400 });
         const lang = typeof body.language === "string" && body.language in LANGUAGES ? LANGUAGES[body.language as keyof typeof LANGUAGES] : "English";
 
         const system = `You are the friendly website helper for ${CLINIC.name} in ${CLINIC.location}.
