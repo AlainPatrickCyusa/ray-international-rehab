@@ -57,6 +57,13 @@
       "when": 1793902934944,
       "tag": "0007_clinic_admin_only",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793995407168,
+      "tag": "0008_announcement_files_published_only",
+      "breakpoints": true
     }
   ]
 }
