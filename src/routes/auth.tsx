@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ShieldCheck } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { redeemStaffCode } from "@/lib/staff-codes.functions";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -27,7 +29,8 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot" | "code">("signin");
+  const redeemFn = useServerFn(redeemStaffCode);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -43,7 +46,12 @@ function AuthPage() {
     const password = String(fd.get("password") ?? "");
     setBusy(true);
     try {
-      if (mode === "signin") {
+      if (mode === "code") {
+        const code = String(fd.get("code") ?? "").trim();
+        const r = await redeemFn({ data: { email, code } });
+        const { error } = await supabase.auth.verifyOtp({ token_hash: r.token_hash, type: "magiclink" });
+        if (error) throw error;
+      } else if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else if (mode === "signup") {
@@ -77,7 +85,7 @@ function AuthPage() {
         <div className="w-full max-w-md rounded-2xl border bg-card p-8 shadow-soft">
           <ShieldCheck className="mb-4 h-9 w-9 text-brand-green" />
           <h1 className="text-2xl font-bold text-primary">
-            {mode === "signin" ? t("Doctor sign in") : mode === "signup" ? t("Request staff access") : t("Reset password")}
+            {mode === "signin" ? t("Doctor sign in") : mode === "signup" ? t("Request staff access") : mode === "code" ? t("Sign in with code") : t("Reset password")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">{t("For doctors, therapists and administrators of the clinic.")}</p>
           <p className="mt-3 text-sm text-muted-foreground">{t("Staff access requires administrator approval.")}</p>
@@ -86,14 +94,17 @@ function AuthPage() {
               <div className="space-y-1.5"><Label htmlFor="full_name">{t("Full name")}</Label><Input id="full_name" name="full_name" required /></div>
             )}
             <div className="space-y-1.5"><Label htmlFor="email">{t("Email")}</Label><Input id="email" name="email" type="email" required /></div>
-            {mode !== "forgot" && (
+            {mode === "code" && (
+              <div className="space-y-1.5"><Label htmlFor="code">{t("Verification code")}</Label><Input id="code" name="code" inputMode="numeric" pattern="\d{6}" maxLength={6} required /></div>
+            )}
+            {(mode === "signin" || mode === "signup") && (
               <div className="space-y-1.5"><Label htmlFor="password">{t("Password")}</Label><Input id="password" name="password" type="password" minLength={6} required /></div>
             )}
             <Button type="submit" className="w-full" disabled={busy}>
-              {busy ? t("Please wait…") : mode === "signin" ? t("Sign in") : mode === "signup" ? t("Create account") : t("Send reset link")}
+              {busy ? t("Please wait…") : mode === "signin" ? t("Sign in") : mode === "signup" ? t("Create account") : mode === "code" ? t("Sign in with code") : t("Send reset link")}
             </Button>
           </form>
-          {mode !== "forgot" && (
+          {(mode === "signin" || mode === "signup") && (
             <>
               <div className="my-4 text-center text-xs text-muted-foreground">{t("or")}</div>
               <Button variant="outline" className="w-full" onClick={google}>{t("Continue with Google")}</Button>
@@ -104,6 +115,7 @@ function AuthPage() {
               <>
                 <Button variant="link" className="h-auto p-0" onClick={() => setMode("signup")}>{t("Request staff access")}</Button>
                 <Button variant="link" className="h-auto p-0" onClick={() => setMode("forgot")}>{t("Forgot password?")}</Button>
+                <Button variant="link" className="h-auto p-0" onClick={() => setMode("code")}>{t("I have a verification code")}</Button>
               </>
             ) : (
               <Button variant="link" className="h-auto p-0" onClick={() => setMode("signin")}>{t("Back to sign in")}</Button>

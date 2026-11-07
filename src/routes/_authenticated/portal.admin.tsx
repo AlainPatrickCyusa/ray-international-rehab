@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import type { Tables } from "@/integrations/supabase/types";
 import { useServerFn } from "@tanstack/react-start";
 import { createDoctorAccount, resetDoctorPassword, doctorAccountSchema } from "@/lib/staff.functions";
+import { issueStaffCode } from "@/lib/staff-codes.functions";
 
 export const Route = createFileRoute("/_authenticated/portal/admin")({
   head: () => ({ meta: [
@@ -59,7 +60,7 @@ function AdminPage() {
         </TabsList>
         <TabsContent value="reports"><ReportsInbox /></TabsContent>
         <TabsContent value="intakes"><Intakes /></TabsContent>
-        <TabsContent value="staff"><Staff /></TabsContent>
+        <TabsContent value="staff"><StaffCodes /><Staff /></TabsContent>
         <TabsContent value="alerts"><AlertSettings /></TabsContent>
       </Tabs>
     </div>
@@ -189,6 +190,36 @@ function Intakes() {
         </details>
       ))}
       {rows.length === 0 && <p className="text-muted-foreground">{t("No intake requests yet.")}</p>}
+    </div>
+  );
+}
+
+function StaffCodes() {
+  const { t } = useLanguage();
+  const issueFn = useServerFn(issueStaffCode);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState<{ email: string; code: string } | null>(null);
+  const issue = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try { const r = await issueFn({ data: { email } }); setCode(r); setEmail(""); }
+    catch (err) { toast.error((err as Error).message); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="mb-6 rounded-xl border bg-card p-5">
+      <h3 className="font-semibold text-primary">{t("Verification codes")}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{t("Give a staff member a one-time 6-digit code. It works once and expires in 30 minutes.")}</p>
+      <form onSubmit={issue} className="mt-3 flex flex-wrap gap-2">
+        <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("Staff email")} className="max-w-xs" />
+        <Button type="submit" disabled={busy}>{busy ? t("Please wait…") : t("Create code")}</Button>
+      </form>
+      {code && (
+        <div className="mt-3 rounded-lg border border-brand-green/40 bg-brand-green/10 p-3 text-sm">
+          {code.email}: <span className="font-mono text-lg font-bold tracking-widest">{code.code}</span>
+        </div>
+      )}
     </div>
   );
 }
