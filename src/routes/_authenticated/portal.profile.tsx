@@ -47,7 +47,7 @@ function ProfilePage() {
     <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={async (e) => {
       e.preventDefault();
       const parsed = doctorSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget).entries()));
-      if (!parsed.success) { toast.error(parsed.error.issues[0]?.message); return; }
+      if (!parsed.success) { toast.error(t(parsed.error.issues[0]?.message ?? "Invalid input")); return; }
       setBusy(true);
       try { await save({ data: parsed.data }); await qc.invalidateQueries({ queryKey: ["my-profile"] }); await qc.invalidateQueries({ queryKey: ["profiles"] }); toast.success(t("Clinical identity saved")); }
       catch (err) { toast.error(err instanceof Error ? err.message : "Unable to save identity"); }

@@ -52,7 +52,7 @@ function PatientsPage() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const parsed = patientSchema.safeParse({ ...Object.fromEntries(fd.entries()), services: fd.getAll("services").map(String) });
-    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Invalid input"); return; }
+    if (!parsed.success) { toast.error(t(parsed.error.issues[0]?.message ?? "Invalid input")); return; }
     setSaving(true);
     try {
       const record = await persist({ data: { id: editing?.id ?? null, patient: parsed.data } });
