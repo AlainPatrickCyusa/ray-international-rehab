@@ -24,7 +24,7 @@ export function PatientDocuments({ patientId }: { patientId: string }) {
       const file = e.target.files?.[0];
       if (!file) return;
       const parsed = documentSchema.safeParse({ size: file.size, type: file.type });
-      if (!parsed.success) { toast.error(parsed.error.issues[0]?.message); e.target.value = ""; return; }
+      if (!parsed.success) { toast.error(t(parsed.error.issues[0]?.message ?? "Invalid input")); e.target.value = ""; return; }
       setBusy(true);
       try {
         const name = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-150);
