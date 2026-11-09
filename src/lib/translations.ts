@@ -1557,4 +1557,11 @@ export const translations: Record<string, readonly [string, string]> = {
   "Check the form": ["Vérifiez le formulaire", "Reba neza ifishi"],
   "Enter a valid email": ["Saisissez un e-mail valide", "Andika imeri yemewe"],
   "Enter the doctor's name": ["Saisissez le nom du médecin", "Andika izina ry'umuganga"],
+  "Verification codes": ["Codes de vérification", "Kode zo kwemeza"],
+  "Give a staff member a one-time 6-digit code. It works once and expires in 30 minutes.": ["Donnez à un membre du personnel un code unique à 6 chiffres. Il fonctionne une fois et expire après 30 minutes.", "Ha umukozi kode y'imibare 6 ikoreshwa rimwe. Irangira nyuma y'iminota 30."],
+  "Staff email": ["E-mail du personnel", "Imeri y'umukozi"],
+  "Create code": ["Créer un code", "Kora kode"],
+  "Verification code": ["Code de vérification", "Kode yo kwemeza"],
+  "Sign in with code": ["Se connecter avec un code", "Injira ukoresheje kode"],
+  "I have a verification code": ["J'ai un code de vérification", "Mfite kode yo kwemeza"],
 };
