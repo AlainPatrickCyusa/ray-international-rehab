@@ -1,10 +1,11 @@
 # Remaining work
-- [ ] Replace founder lab coat with a realistic suit.
-- [ ] Improve separate doctor login and preserve approved-staff workspace.
-- [ ] Add English, French and Kinyarwanda language switching across the website.
+- [x] Replace founder lab coat with a realistic suit.
+- [x] Improve separate doctor login and preserve approved-staff workspace.
+- [x] Add English, French and Kinyarwanda language switching across the website.
 - [x] Add doctor identity and patient care details with private uploads; validation tests passed.
 - [ ] Verify staff sign-in and data saving with a confirmed account (blocked: no accounts exist).
 - [ ] Connect and verify report email alerts (blocked: clinic-owned sending domain not configured).
 - [x] Announcements section (replaces Fees) with admin uploads and AI helper.
 - [x] Fees page with downloadable PDF.
 - [x] Admin issues doctor login credentials; visible Doctor login button; clinical workspace.
+- [x] Staff email sign-in with admin-issued verification codes.
