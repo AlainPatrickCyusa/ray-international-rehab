@@ -1564,4 +1564,9 @@ export const translations: Record<string, readonly [string, string]> = {
   "Verification code": ["Code de vérification", "Kode yo kwemeza"],
   "Sign in with code": ["Se connecter avec un code", "Injira ukoresheje kode"],
   "I have a verification code": ["J'ai un code de vérification", "Mfite kode yo kwemeza"],
+  "Upcoming follow-ups": ["Suivis à venir", "Isuzuma rikurikira"],
+  "My recent reports": ["Mes rapports récents", "Raporo zanjye za vuba"],
+  "Latest team messages": ["Derniers messages de l'équipe", "Ubutumwa bwa vuba bw'itsinda"],
+  "View all": ["Tout voir", "Reba byose"],
+  "Nothing yet": ["Rien pour l'instant", "Nta kintu kiraboneka"],
 };
