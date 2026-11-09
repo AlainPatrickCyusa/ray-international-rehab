@@ -65,7 +65,7 @@ function Overview() {
   );
 }
 
-function Activity({ userId }: { userId?: string }) {
+function Activity({ userId }: { userId: string | undefined }) {
   const { t } = useLanguage();
   const today = new Date().toISOString().slice(0, 10);
   const { data } = useQuery({
