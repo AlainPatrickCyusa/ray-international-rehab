@@ -1,6 +1,7 @@
 import { useLanguage } from "@/components/language-provider";
 import { useEffect, useState } from "react";
-import logo from "@/assets/sm-logo.png.asset.json";
+import logoUrl from "@/assets/sm-logo.png";
+const logo = { url: logoUrl };
 import { CLINIC } from "@/lib/clinic";
 
 const SEEN_KEY = "sm-intro-seen";
