@@ -1,7 +1,8 @@
 import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound, MessageSquare, Megaphone } from "lucide-react";
-import logo from "@/assets/sm-logo.png.asset.json";
+import logoUrl from "@/assets/sm-logo.png";
+const logo = { url: logoUrl };
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
