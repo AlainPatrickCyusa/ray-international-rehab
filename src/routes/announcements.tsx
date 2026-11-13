@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import feesPdf from "@/assets/home-intervention-fees-2026-2027.pdf.asset.json";
+const feesPdf = { url: "/home-intervention-fees-2026-2027.pdf" };
 
 export const Route = createFileRoute("/announcements")({
   head: () => ({

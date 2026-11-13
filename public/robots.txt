@@ -16,3 +16,5 @@ Allow: /
 User-agent: *
 Disallow: /auth
 Disallow: /portal
+
+Sitemap: https://sminternationalrehab.vercel.app/sitemap.xml

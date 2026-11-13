@@ -56,6 +56,18 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
+const SITE_URL = "https://sminternationalrehab.vercel.app";
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "SM-International Rehabilitation Clinic",
+  url: SITE_URL,
+  telephone: "+250 781 472 536",
+  description: "Occupational therapy, speech therapy, physiotherapy, psychology and special needs support in Kigali, Rwanda.",
+  address: { "@type": "PostalAddress", addressLocality: "Kigali", addressCountry: "RW" },
+  medicalSpecialty: ["Occupational Therapy", "Physiotherapy", "Speech-Language Pathology", "Psychiatry"],
+});
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -64,6 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "SM-International Rehabilitation Clinic" },
       { name: "description", content: "Rehabilitation, therapy and special needs support in Kigali, Rwanda." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "SM-International Rehabilitation Clinic" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -73,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" },
     ],
-    scripts: [{ children: themeScript }],
+    scripts: [{ children: themeScript }, { type: "application/ld+json", children: structuredData }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

@@ -47,7 +47,7 @@ export const Route = createFileRoute("/api/chat")({
         const { data: claims, error: authError } = await publicClient().auth.getClaims(token);
         if (authError || !claims?.claims?.sub) return Response.json({ error: "Please sign in to use the helper" }, { status: 401 });
 
-        const apiKey = process.env["LOVABLE_API_KEY"];
+        const apiKey = process.env["ANTHROPIC_API_KEY"];
         if (!apiKey) return Response.json({ error: "AI helper is not configured" }, { status: 500 });
         const body = (await request.json().catch(() => ({}))) as { messages?: unknown; language?: unknown };
         const messages = sanitize(body.messages);
@@ -62,31 +62,18 @@ Booking: visitors fill the online form on the "Book / Intake" page (/contact). F
 Services:\n${SERVICES.map((s) => `- ${s.title}: ${s.summary}`).join("\n")}
 Latest announcements:\n${await latestAnnouncements()}`;
 
-        let runId: string | undefined;
-        const provider = createOpenAI({
-          baseURL: "https://ai.gateway.lovable.dev/v1",
-          apiKey,
-          headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-          fetch: async (input, init) => {
-            const h = new Headers(init?.headers);
-            if (runId) h.set("X-Lovable-AIG-Run-ID", runId);
-            const res = await fetch(input, { ...init, headers: h });
-            runId ??= res.headers.get("X-Lovable-AIG-Run-ID") ?? undefined;
-            return res;
-          },
-        });
+        const provider = createOpenAI({ baseURL: "https://api.anthropic.com/v1/", apiKey });
         const result = streamText({
-          model: provider.responses("openai/gpt-6-astra"),
+          model: provider.chat(process.env["AI_HELPER_MODEL"] || "claude-haiku-5-5"),
           system,
           messages: await convertToModelMessages(messages),
           maxOutputTokens: 800,
           abortSignal: request.signal,
-          providerOptions: { openai: { store: false, forceReasoning: true, reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] } },
         });
         return result.toUIMessageStreamResponse({
           onError: (e) => {
             const msg = String((e as Error)?.message ?? e);
-            if (msg.includes("402")) return "The helper is out of credits right now. Please call the clinic.";
+            if (msg.includes("402") || msg.includes("credit")) return "The helper is out of credits right now. Please call the clinic.";
             if (msg.includes("429")) return "The helper is busy. Please try again in a moment.";
             return "The helper couldn't answer. Please try again or call the clinic.";
           },
