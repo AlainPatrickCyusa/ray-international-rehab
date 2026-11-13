@@ -84,4 +84,23 @@ export const supabase = new Proxy({} as ReturnType<typeof createSupabaseClient>,
     return Reflect.get(_supabase, prop, receiver);
   },
 });
+/**
+ * Triggers the Google OAuth sign-in flow.
+ * Add this to your existing src/integrations/supabase/client.ts file.
+ */
+export async function signInWithGoogle() {
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${window.location.origin}/`,
+    },
+  });
+
+  if (error) {
+    console.error('Google Sign-In Error:', error.message);
+    throw error;
+  }
+
+  return data;
+}
 
