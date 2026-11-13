@@ -16,7 +16,7 @@ export const CLINIC = {
   name: "SM-International Rehabilitation Clinic",
   short: "SM-International Rehab",
   tagline: "Restoring Abilities. Inspiring Lives. Building Futures.",
-  email: "Samuel.pathtosuccess@gmail.com",
+  email: "sminternationalrehab@gmail.com",
   phone: "+250 781 472 536",
   phoneRaw: "+250781472536",
   location: "Kigali, Rwanda",
