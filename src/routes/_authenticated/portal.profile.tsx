@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +45,7 @@ function ProfilePage() {
   return <section className="max-w-2xl">
     <h1 className="text-3xl font-bold text-primary">{t("My clinical identity")}</h1>
     <p className="mt-2 text-muted-foreground">{user?.email}</p>
+    {user && <PhotoUploader userId={user.id} name={profile?.full_name ?? null} photoUrl={profile?.photo_url ?? null} />}
     <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={async (e) => {
       e.preventDefault();
       const parsed = doctorSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget).entries()));
@@ -62,4 +64,44 @@ function ProfilePage() {
       <Button type="submit" disabled={busy} className="justify-self-start">{busy ? t("Saving…") : t("Save identity")}</Button>
     </form>
   </section>;
+}
+
+function PhotoUploader({ userId, name, photoUrl }: { userId: string; name: string | null; photoUrl: string | null }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const initials = (name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+  const onPick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { toast.error("Use a JPG, PNG or WebP image"); return; }
+    if (file.size > 2 * 1024 * 1024) { toast.error("Image must be under 2 MB"); return; }
+    setBusy(true);
+    try {
+      const path = userId + "/" + Date.now() + "." + file.type.split("/")[1];
+      const up = await supabase.storage.from("staff-photos").upload(path, file, { contentType: file.type });
+      if (up.error) throw up.error;
+      const { data } = supabase.storage.from("staff-photos").getPublicUrl(path);
+      const upd = await supabase.from("profiles").update({ photo_url: data.publicUrl }).eq("id", userId);
+      if (upd.error) throw upd.error;
+      const marker = "/staff-photos/";
+      if (photoUrl?.includes(marker)) await supabase.storage.from("staff-photos").remove([photoUrl.split(marker)[1]]);
+      await qc.invalidateQueries({ queryKey: ["my-profile"] });
+      await qc.invalidateQueries({ queryKey: ["profiles"] });
+      toast.success("Photo saved");
+    } catch (err) { toast.error((err as Error).message); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <label className="mt-6 flex w-fit cursor-pointer items-center gap-4">
+      <Avatar className="h-20 w-20">
+        <AvatarImage src={photoUrl ?? undefined} alt={name ?? ""} className="object-cover" />
+        <AvatarFallback className="text-lg">{initials}</AvatarFallback>
+      </Avatar>
+      <span className="text-sm text-primary underline">{busy ? "Uploading…" : photoUrl ? "Change photo" : "Add your photo"}</span>
+      <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={onPick} disabled={busy} />
+    </label>
+  );
 }

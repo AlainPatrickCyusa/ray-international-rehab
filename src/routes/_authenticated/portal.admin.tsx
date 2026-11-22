@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -267,10 +268,11 @@ function Staff() {
     )}
     <div className="overflow-x-auto rounded-2xl border bg-card">
       <table className="w-full text-sm">
-        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th><th className="p-3">{t("Password")}</th></tr></thead>
+        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Photo")}</th><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th><th className="p-3">{t("Password")}</th></tr></thead>
         <tbody>
           {profiles.map((p) => (
             <tr key={p.id} className="border-t">
+              <td className="p-3"><Avatar className="h-10 w-10"><AvatarImage src={p.photo_url ?? undefined} alt={p.full_name ?? ""} className="object-cover" /><AvatarFallback>{(p.full_name || p.email || "?").slice(0, 2).toUpperCase()}</AvatarFallback></Avatar></td>
               <td className="p-3">{p.full_name || "—"}</td>
               <td className="p-3">{p.email}</td>
               <td className="p-3"><p>{[p.job_title, p.specialty].filter(Boolean).join(" · ") || "Not completed"}</p><p className="text-xs text-muted-foreground">{p.license_number}</p><p className="max-w-sm whitespace-pre-wrap text-xs">{p.qualifications}</p></td>

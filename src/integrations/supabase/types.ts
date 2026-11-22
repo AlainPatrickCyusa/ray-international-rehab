@@ -253,6 +253,7 @@ export type Database = {
           id: string
           job_title: string | null
           license_number: string | null
+          photo_url: string | null
           phone: string | null
           qualifications: string | null
           specialty: string | null
@@ -264,6 +265,7 @@ export type Database = {
           id: string
           job_title?: string | null
           license_number?: string | null
+          photo_url?: string | null
           phone?: string | null
           qualifications?: string | null
           specialty?: string | null
@@ -275,6 +277,7 @@ export type Database = {
           id?: string
           job_title?: string | null
           license_number?: string | null
+          photo_url?: string | null
           phone?: string | null
           qualifications?: string | null
           specialty?: string | null
