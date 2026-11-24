@@ -1,8 +1,7 @@
+
 import {
   Hand,
   HandHelping,
-  MessageCircle,
-  Hand,
   MessageCircle,
   GraduationCap,
   Brain,
