@@ -1,5 +1,9 @@
 import {
   Hand,
+  HandHelping,
+  MessageCircle,
+  // ...rest unchangedimport {
+  Hand,
   MessageCircle,
   GraduationCap,
   Brain,
@@ -27,6 +31,8 @@ export const CLINIC = {
 export type Service = { slug: string; title: string; icon: LucideIcon; summary: string; items: string[] };
 
 export const SERVICES: Service[] = [
+    { slug: "sign", title: "Sign Language Teaching", icon: HandHelping, summary: "Learn sign language to communicate with deaf and hard-of-hearing children, adults and families.",
+    items: ["Rwandan Sign Language (RSL) classes", "Sign language for children", "Family and caregiver sign training", "Sign language for teachers and school staff", "Everyday sign vocabulary", "Individual and group sessions", "Online sign language lessons"] },
   { slug: "ot", title: "Occupational Therapy", icon: Hand, summary: "Building the skills for everyday independence at home, school and work.",
     items: ["Fine motor development", "Gross motor coordination", "Activities of Daily Living (ADLs)", "Sensory integration", "Handwriting and pre-writing skills", "Cognitive and executive functioning", "School readiness interventions", "Adaptive skills training"] },
   { slug: "slt", title: "Speech & Language Therapy", icon: MessageCircle, summary: "Helping every person find their voice and communicate with confidence.",
