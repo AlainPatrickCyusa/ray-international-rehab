@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import type { Tables } from "@/integrations/supabase/types";
 import { useServerFn } from "@tanstack/react-start";
-import { createDoctorAccount, resetDoctorPassword, deleteDoctorAccount, doctorAccountSchema } from "@/lib/staff.functions";
+import { createDoctorAccount, resetDoctorPassword, doctorAccountSchema } from "@/lib/staff.functions";
 import { issueStaffCode } from "@/lib/staff-codes.functions";
 
 export const Route = createFileRoute("/_authenticated/portal/admin")({
@@ -243,16 +243,6 @@ function Staff() {
     qc.invalidateQueries({ queryKey: ["all-roles"] });
   };
   const resetFn = useServerFn(resetDoctorPassword);
-  const deleteFn = useServerFn(deleteDoctorAccount);
-  const removeDoctor = async (uid: string, label: string) => {
-    if (!confirm(`${t("Delete this doctor?")}\n${label}\n\n${t("They will no longer be able to sign in. This cannot be undone.")}`)) return;
-    try {
-      const r = await deleteFn({ data: { userId: uid } });
-      toast.success(r.deactivated ? t("Doctor removed and login blocked (records kept)") : t("Doctor deleted"));
-      qc.invalidateQueries({ queryKey: ["profiles"] });
-      qc.invalidateQueries({ queryKey: ["all-roles"] });
-    } catch (e) { toast.error((e as Error).message); }
-  };
   const [issued, setIssued] = useState<{ email: string; password: string } | null>(null);
   const reset = async (uid: string, email: string | null) => {
     if (!confirm(t("Give this doctor a new temporary password?"))) return;
@@ -278,7 +268,7 @@ function Staff() {
     )}
     <div className="overflow-x-auto rounded-2xl border bg-card">
       <table className="w-full text-sm">
-        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Photo")}</th><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th><th className="p-3">{t("Password")}</th><th className="p-3">{t("Delete")}</th></tr></thead>
+        <thead className="bg-muted text-left"><tr><th className="p-3">{t("Photo")}</th><th className="p-3">{t("Name")}</th><th className="p-3">{t("Email")}</th><th className="p-3">{t("Clinical identity")}</th><th className="p-3">{t("Staff")}</th><th className="p-3">{t("Admin")}</th><th className="p-3">{t("Password")}</th></tr></thead>
         <tbody>
           {profiles.map((p) => (
             <tr key={p.id} className="border-t">
@@ -289,7 +279,6 @@ function Staff() {
               <td className="p-3"><input type="checkbox" checked={has(p.id, "staff")} onChange={() => toggle(p.id, "staff")} /></td>
               <td className="p-3"><input type="checkbox" checked={has(p.id, "admin")} disabled={p.id === user?.id} onChange={() => toggle(p.id, "admin")} /></td>
               <td className="p-3">{p.id !== user?.id && <Button size="sm" variant="outline" onClick={() => reset(p.id, p.email)}>{t("Reset")}</Button>}</td>
-              <td className="p-3">{p.id !== user?.id && <Button size="sm" variant="destructive" onClick={() => removeDoctor(p.id, p.full_name || p.email || "")}>{t("Delete")}</Button>}</td>
             </tr>
           ))}
         </tbody>

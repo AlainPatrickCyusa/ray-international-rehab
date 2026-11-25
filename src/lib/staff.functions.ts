@@ -48,27 +48,3 @@ export const resetDoctorPassword = createServerFn({ method: "POST" })
     if (res.error) throw new Error(res.error.message);
     return { password };
   });
-
-/** Admin removes a doctor: login access is revoked and the account is deleted. */
-export const deleteDoctorAccount = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ userId: z.string().uuid() }))
-  .handler(async ({ data, context }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    if (!isAdmin) throw new Error("Only administrators can delete doctors");
-    if (data.userId === context.userId) throw new Error("You cannot delete your own account");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    // 1. Remove roles first so access stops immediately.
-    await supabaseAdmin.from("user_roles").delete().eq("user_id", data.userId);
-    // 2. Delete the login. If records still depend on it, block the login instead.
-    let deactivated = false;
-    const del = await supabaseAdmin.auth.admin.deleteUser(data.userId);
-    if (del.error) {
-      const ban = await supabaseAdmin.auth.admin.updateUserById(data.userId, { ban_duration: "876000h" });
-      if (ban.error) throw new Error(del.error.message);
-      deactivated = true;
-    }
-    // 3. Remove the staff profile so the doctor disappears from the list.
-    await supabaseAdmin.from("profiles").delete().eq("id", data.userId);
-    return { deactivated };
-  });
