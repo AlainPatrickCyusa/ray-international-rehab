@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Download, Megaphone, Trash2 } from "lucide-react";
+import { Copy, Download, ExternalLink, Megaphone, Trash2 } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { LinkifiedText, extractLinks, toHref } from "@/components/linkified-text";
 const feesPdf = { url: "/home-intervention-fees-2026-2027.pdf" };
 
 export const Route = createFileRoute("/announcements")({
@@ -45,13 +46,27 @@ type Row = { id: string; created_at: string; title: string; body: string | null;
 function Card({ a, isAdmin, onDelete }: { a: Row; isAdmin: boolean; onDelete: (a: Row) => void }) {
   const { t } = useLanguage();
   const { data: src } = useFileUrl(a.file_url);
+  const links = extractLinks(a.body);
   return (
     <article className="overflow-hidden rounded-2xl border bg-card">
       {src && a.file_type === "image" && <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={a.title} className="w-full" /></a>}
       <div className="space-y-2 p-6">
         <p className="text-xs text-muted-foreground">{new Date(a.created_at).toLocaleDateString()}</p>
         <h2 className="text-xl font-bold text-primary">{a.title}</h2>
-        {a.body && <p className="whitespace-pre-wrap text-sm">{a.body}</p>}
+        {a.body && <LinkifiedText text={a.body} className="whitespace-pre-wrap text-sm" />}
+        {links.length > 0 && (
+          <div className="space-y-2 pt-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Links")}</p>
+            {links.map((u) => (
+              <div key={u} className="flex items-center gap-2 rounded-lg border bg-muted/40 p-2">
+                <a href={toHref(u)} target="_blank" rel="noopener noreferrer" className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium text-primary hover:underline">
+                  <ExternalLink className="h-4 w-4 shrink-0" /><span className="truncate">{u.replace(/^https?:\/\//i, "")}</span>
+                </a>
+                <Button type="button" size="sm" variant="ghost" aria-label={t("Copy link")} onClick={() => { navigator.clipboard.writeText(toHref(u)); toast.success(t("Link copied")); }}><Copy className="h-4 w-4" /></Button>
+              </div>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2 pt-2">
           {src && a.file_type !== "image" && <Button asChild size="sm"><a href={src} target="_blank" rel="noreferrer"><Download className="mr-2 h-4 w-4" />{t("Open attachment")}</a></Button>}
           {isAdmin && <Button size="sm" variant="outline" onClick={() => onDelete(a)}><Trash2 className="mr-2 h-4 w-4" />{t("Delete")}</Button>}
@@ -81,7 +96,10 @@ function UploadForm() {
         if (up.error) { setBusy(false); toast.error(up.error.message); return; }
         file_url = STORAGE + path; file_type = file.type.startsWith("image/") ? "image" : "file";
       }
-      const { error } = await supabase.from("announcements").insert({ title, body: String(fd.get("body") || "") || null, file_url, file_type });
+      const linkUrl = String(fd.get("link_url") || "").trim();
+      const linkLabel = String(fd.get("link_label") || "").trim();
+      const message = [String(fd.get("body") || "").trim(), linkUrl ? (linkLabel ? `${linkLabel}: ${linkUrl}` : linkUrl) : ""].filter(Boolean).join("\n\n");
+      const { error } = await supabase.from("announcements").insert({ title, body: message || null, file_url, file_type });
       setBusy(false);
       if (error) { toast.error(error.message); return; }
       toast.success(t("Announcement published"));
@@ -91,6 +109,10 @@ function UploadForm() {
       <h2 className="font-semibold">{t("Post a new announcement")}</h2>
       <Input name="title" placeholder={t("Title")} />
       <Textarea name="body" rows={3} placeholder={t("Message (optional)")} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Input name="link_label" placeholder={t("Link name, e.g. Register here (optional)")} />
+        <Input name="link_url" type="url" placeholder={t("Link, e.g. https://… (optional)")} />
+      </div>
       <Input name="file" type="file" accept="image/*,application/pdf" />
       <Button type="submit" disabled={busy}>{busy ? t("Publishing…") : t("Publish")}</Button>
     </form>

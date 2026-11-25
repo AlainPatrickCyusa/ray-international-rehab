@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Send, Trash2, Users } from "lucide-react";
+import { Bell, Send, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { desktopAlertsState, enableDesktopAlerts, markThreadRead, setActiveThread, useUnreadMessages } from "@/hooks/use-message-notifications";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,6 +33,9 @@ function MessagesPage() {
   const [peer, setPeer] = useState<string | null>(null); // null = team room
   const [text, setText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const unread = useUnreadMessages(user?.id);
+  const [alerts, setAlerts] = useState<ReturnType<typeof desktopAlertsState>>("unsupported");
+  useEffect(() => { setAlerts(desktopAlertsState()); }, []);
 
   const { data: staff = [] } = useQuery({
     queryKey: ["staff-directory"],
@@ -56,6 +60,15 @@ function MessagesPage() {
 
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [thread.length, peer]);
 
+  // Opening a conversation (or receiving a message in it while it is open) marks it as read.
+  const threadId = peer ?? "team";
+  useEffect(() => {
+    setActiveThread(threadId);
+    if (user) markThreadRead(user.id, threadId);
+    return () => setActiveThread(null);
+  }, [threadId, user]);
+  useEffect(() => { if (user && thread.length) markThreadRead(user.id, threadId); }, [thread.length, threadId, user]);
+
   const send = async () => {
     const body = text.trim();
     if (!body || !user) return;
@@ -77,11 +90,17 @@ function MessagesPage() {
         <h1 className="px-2 pb-2 text-lg font-bold text-primary">{t("Messages")}</h1>
         <button onClick={() => setPeer(null)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium ${peer === null ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
           <Users className="h-4 w-4" /> {t("Whole team")}
+          {!!unread.byThread["team"] && <span className="ml-auto rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-white">{unread.byThread["team"]}</span>}
         </button>
+        {alerts === "off" && (
+          <button onClick={async () => { await enableDesktopAlerts(); setAlerts(desktopAlertsState()); }} className="mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed px-3 py-2 text-left text-xs text-muted-foreground hover:bg-muted">
+            <Bell className="h-4 w-4" /> {t("Enable desktop alerts")}
+          </button>
+        )}
         <p className="mt-3 px-2 text-xs font-semibold uppercase text-muted-foreground">{t("Private messages")}</p>
         {others.map((s) => (
           <button key={s.id} onClick={() => setPeer(s.id)} className={`mt-1 w-full rounded-lg px-3 py-2 text-left text-sm ${peer === s.id ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
-            <span className="block font-medium">{s.full_name || s.email}</span>
+            <span className="flex items-center font-medium">{s.full_name || s.email}{!!unread.byThread[s.id] && <span className="ml-auto rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-white">{unread.byThread[s.id]}</span>}</span>
             {s.job_title && <span className="block text-xs opacity-75">{s.job_title}</span>}
           </button>
         ))}

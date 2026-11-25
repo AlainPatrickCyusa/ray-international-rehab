@@ -5,6 +5,7 @@ import logoUrl from "@/assets/sm-logo.png";
 const logo = { url: logoUrl };
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { useMessageAlerts, useUnreadMessages } from "@/hooks/use-message-notifications";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -28,6 +29,8 @@ function PortalLayout() {
   const { user, isAdmin, isTeam, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const unread = useUnreadMessages(user?.id, isTeam);
+  useMessageAlerts(user?.id, isTeam, { title: t("New message"), open: t("Open"), team: t("Whole team") }, () => navigate({ to: "/portal/messages" }));
   const signOut = async () => { await supabase.auth.signOut(); navigate({ to: "/" }); };
 
   const links = [
@@ -53,6 +56,7 @@ function PortalLayout() {
               className="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/75 hover:bg-sidebar-accent"
               activeProps={{ className: "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary" }}>
               <l.icon className="h-4 w-4" /> {t(l.label)}
+              {l.to === "/portal/messages" && unread.total > 0 && <span aria-label={t("Unread")} className="ml-auto rounded-full bg-destructive px-2 py-0.5 text-xs font-bold text-white">{unread.total > 99 ? "99+" : unread.total}</span>}
             </Link>
           ))}
         </nav>
