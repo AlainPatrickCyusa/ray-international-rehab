@@ -15,6 +15,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { useServerFn } from "@tanstack/react-start";
 import { createDoctorAccount, resetDoctorPassword, deleteDoctorAccount, doctorAccountSchema } from "@/lib/staff.functions";
 import { issueStaffCode } from "@/lib/staff-codes.functions";
+import AdminAttendance from "@/components/AdminAttendance";
 
 export const Route = createFileRoute("/_authenticated/portal/admin")({
   head: () => ({ meta: [
@@ -57,11 +58,13 @@ function AdminPage() {
           <TabsTrigger value="reports">{t("Reports inbox")}</TabsTrigger>
           <TabsTrigger value="intakes">{t("Intake requests")}</TabsTrigger>
           <TabsTrigger value="staff">{t("Staff & roles")}</TabsTrigger>
+          <TabsTrigger value="attendance">{t("Attendance")}</TabsTrigger>
           <TabsTrigger value="alerts">{t("Email alerts")}</TabsTrigger>
         </TabsList>
         <TabsContent value="reports"><ReportsInbox /></TabsContent>
         <TabsContent value="intakes"><Intakes /></TabsContent>
         <TabsContent value="staff"><StaffCodes /><Staff /></TabsContent>
+        <TabsContent value="attendance"><AdminAttendance /></TabsContent>
         <TabsContent value="alerts"><AlertSettings /></TabsContent>
       </Tabs>
     </div>

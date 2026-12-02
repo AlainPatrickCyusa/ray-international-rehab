@@ -5,6 +5,7 @@ import { FileText, Inbox, Users, CheckCircle2, CalendarClock, MessageSquare } fr
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
+import MyAttendance from "@/components/MyAttendance";
 
 export const Route = createFileRoute("/_authenticated/portal/")({
   head: () => ({ meta: [
@@ -61,6 +62,7 @@ function Overview() {
         <Button asChild variant="outline"><Link to="/portal/reports">{t("Write a report")}</Link></Button>
         {isAdmin && <Button asChild variant="secondary"><Link to="/portal/admin">{t("Open admin center")}</Link></Button>}
       </div>
+      {!isAdmin && <div className="mt-8"><MyAttendance /></div>}
     </div>
   );
 }
