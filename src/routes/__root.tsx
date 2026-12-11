@@ -56,7 +56,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
-const SITE_URL = "https://carebridge-clinic-compass.lovable.app";
+const SITE_URL = "https://rayinternationalrehab.vercel.app";
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
