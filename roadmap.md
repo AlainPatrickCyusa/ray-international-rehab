@@ -9,3 +9,8 @@
 - [x] Fees page with downloadable PDF.
 - [x] Admin issues doctor login credentials; visible Doctor login button; clinical workspace.
 - [x] Staff email sign-in with admin-issued verification codes.
+
+# Current branding update
+- [ ] Update clinic names and translations without changing contact details or behavior.
+- [ ] Replace displayed logos and browser icon with the attached artwork.
+- [ ] Check public pages and save all branding changes for GitHub sync.

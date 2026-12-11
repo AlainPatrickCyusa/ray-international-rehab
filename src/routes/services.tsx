@@ -9,9 +9,9 @@ import { SERVICES } from "@/lib/clinic";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services | Ray Rehab" },
+      { title: "Services | Ray International Rehab" },
       { name: "description", content: "Occupational, speech and physiotherapy, psychology, autism support, special needs education and teletherapy." },
-      { property: "og:title", content: "Rehabilitation services in Kigali" },
+      { property: "og:title", content: "Rehabilitation services in Kigali | Ray International Rehab" },
       { property: "og:description", content: "Ten multidisciplinary programs for children, adults and families." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],

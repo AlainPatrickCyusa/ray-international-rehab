@@ -14,10 +14,10 @@ import { redeemStaffCode } from "@/lib/staff-codes.functions";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Doctor Sign In | Ray Rehab" },
+      { title: "Doctor Sign In | Ray International Rehab" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
-      { property: "og:title", content: "Staff Login" },
+      { property: "og:title", content: "Staff Login | Ray International Rehab" },
       { property: "og:description", content: "Secure staff portal sign in." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],

@@ -1,4 +1,6 @@
 export const translations: Record<string, readonly [string, string]> = {
+  "Ray International Rehab": ["Ray International Rehab", "Ray International Rehab"],
+  "Ray International Rehabilitation Clinic": ["Clinique internationale de réadaptation Ray", "Ivuriro mpuzamahanga rya Ray ryo kugarura ubushobozi"],
   "Home": [
     "Accueil",
     "Ahabanza"
@@ -1447,9 +1449,9 @@ export const translations: Record<string, readonly [string, string]> = {
     "Offrir des services professionnels, accessibles et de qualité en réadaptation, thérapie, éducation et santé mentale, pour soutenir les personnes, familles, écoles et communautés.",
     "Gutanga ubuvuzi, inkunga y'uburezi n'ubuzima bwo mu mutwe byiza kandi bihendutse, binyuze mu nzobere zitandukanye zifasha abantu, imiryango, amashuri n'abaturage."
   ],
-  "Ray Rehab was founded to bridge the gap in inclusive rehabilitation and mental health services in Rwanda and beyond. Under Mr. Samuel's leadership, the clinic brings together occupational therapy, speech and language therapy, physiotherapy, psychology and special needs education under one roof — so that every child, adolescent, adult and family receives coordinated, compassionate care.": [
-    "Ray Rehab a été fondée pour améliorer l’accès à la réadaptation inclusive et aux services de santé mentale au Rwanda et au-delà. Sous la direction de M. Samuel, la clinique réunit l’ergothérapie, l’orthophonie, la kinésithérapie, la psychologie et l’éducation spécialisée pour offrir des soins coordonnés et bienveillants à chaque famille.",
-    "Ray Rehab yashinzwe kugira ngo yongere ubuvuzi bwo kugarura ubushobozi budaheza n'ubuvuzi bwo mu mutwe mu Rwanda no hanze yarwo. Iyobowe na Bwana Samuel, ihuriza hamwe ubuvuzi bufasha mu mirimo ya buri munsi, kuvuga, imyitozo, imitekerereze n'uburezi bwihariye kugira ngo buri mwana, umuntu mukuru n'umuryango babone ubuvuzi bwuzuzanya."
+  "Ray International Rehab was founded to bridge the gap in inclusive rehabilitation and mental health services in Rwanda and beyond. Under Mr. Samuel's leadership, the clinic brings together occupational therapy, speech and language therapy, physiotherapy, psychology and special needs education under one roof — so that every child, adolescent, adult and family receives coordinated, compassionate care.": [
+    "Ray International Rehab a été fondée pour améliorer l’accès à la réadaptation inclusive et aux services de santé mentale au Rwanda et au-delà. Sous la direction de M. Samuel, la clinique réunit l’ergothérapie, l’orthophonie, la kinésithérapie, la psychologie et l’éducation spécialisée pour offrir des soins coordonnés et bienveillants à chaque famille.",
+    "Ray International Rehab yashinzwe kugira ngo yongere ubuvuzi bwo kugarura ubushobozi budaheza n'ubuvuzi bwo mu mutwe mu Rwanda no hanze yarwo. Iyobowe na Bwana Samuel, ihuriza hamwe ubuvuzi bufasha mu mirimo ya buri munsi, kuvuga, imyitozo, imitekerereze n'uburezi bwihariye kugira ngo buri mwana, umuntu mukuru n'umuryango babone ubuvuzi bwuzuzanya."
   ],
   "I confirm that the information provided above is accurate to the best of my knowledge. I understand that this form records contact and initial service information and does not replace a full clinical assessment. I consent to being contacted using the method selected above about appointments and rehabilitation-related service coordination.": [
     "Je confirme l’exactitude des informations fournies à ma connaissance. Ce formulaire recueille les informations initiales et ne remplace pas une évaluation clinique complète. J’accepte d’être contacté selon le moyen choisi au sujet des rendez-vous et de la coordination des soins.",
@@ -1522,7 +1524,7 @@ export const translations: Record<string, readonly [string, string]> = {
   "Something went wrong. Please try again.": ["Une erreur s'est produite. Réessayez.", "Habaye ikibazo. Ongera ugerageze."],
   "Doctor login": ["Connexion médecin", "Kwinjira kwa muganga"],
   "Clinical workspace": ["Espace clinique", "Urubuga rw'abaganga"],
-  "Ray Rehab Clinical Workspace": ["Espace clinique Ray Rehab", "Urubuga rw'abaganga rwa Ray Rehab"],
+  "Ray International Rehab Clinical Workspace": ["Espace clinique Ray International Rehab", "Urubuga rw'abaganga rwa Ray International Rehab"],
   "Patients, reports and files": ["Patients, rapports et fichiers", "Abarwayi, raporo n'amadosiye"],
   "Create doctor login": ["Créer un accès médecin", "Kora konti ya muganga"],
   "The doctor gets an email and password to use in the clinical workspace.": ["Le médecin reçoit un e-mail et un mot de passe pour l'espace clinique.", "Muganga ahabwa imeyili n'ijambo ry'ibanga byo gukoresha ku rubuga rw'abaganga."],

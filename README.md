@@ -1,4 +1,4 @@
-# CM
+# Ray International Rehabilitation Clinic
 
 I want to you ti create a full functional hospital website that is full functional from the backend to the front end including all its required functionalities and also include these below attached files.The colors must match the ones from logo and also add a toggle dark mode. Include also how one can make reports,doctors record patient and other stuffs required and then be sent directly to the admin. The guy in the image is the founder
 

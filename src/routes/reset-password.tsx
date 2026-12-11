@@ -10,9 +10,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Set New Password | Ray Rehab" },
+      { title: "Set New Password | Ray International Rehab" },
       { name: "description", content: "Choose a new password for your staff account." },
-      { property: "og:title", content: "Set new password" },
+      { property: "og:title", content: "Set new password | Ray International Rehab" },
       { property: "og:description", content: "Reset your staff portal password." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],

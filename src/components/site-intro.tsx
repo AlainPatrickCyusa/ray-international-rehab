@@ -1,7 +1,6 @@
 import { useLanguage } from "@/components/language-provider";
 import { useEffect, useState } from "react";
-import logoUrl from "@/assets/sm-logo.png";
-const logo = { url: logoUrl };
+import logo from "@/assets/ray-rehab-logo.png.asset.json";
 import { CLINIC } from "@/lib/clinic";
 
 const SEEN_KEY = "sm-intro-seen";
@@ -40,7 +39,7 @@ export function SiteIntro() {
         <div className="liquid-intro-ring absolute inset-0 rounded-full bg-brand-green/20 [animation-delay:.45s]" />
         <div className="liquid-intro-ring absolute inset-0 rounded-full border border-primary-foreground/30 [animation-delay:.9s]" />
         <div className="liquid-intro-logo relative flex items-center justify-center rounded-3xl intro-surface p-4 shadow-soft">
-          <img src={logo.url} alt="" className="h-24 w-auto" />
+          <img src={logo.url} alt="" width={850} height={795} className="h-36 w-auto rounded-lg" />
         </div>
       </div>
       <p className="liquid-intro-text mt-8 font-display text-xs font-bold uppercase text-primary-foreground sm:text-sm">

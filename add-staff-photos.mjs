@@ -1,4 +1,4 @@
-// Adds staff profile pictures to the Ray Rehab project.
+// Adds staff profile pictures to the Ray International Rehab project.
 // Run from the project root:   node add-staff-photos.mjs
 import fs from "node:fs";
 

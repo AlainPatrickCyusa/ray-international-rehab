@@ -60,7 +60,7 @@ const SITE_URL = "https://carebridge-clinic-compass.lovable.app";
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
-  name: "Ray Rehab",
+  name: "Ray International Rehabilitation Clinic",
   url: SITE_URL,
   telephone: "+250 781 472 536",
   description: "Occupational therapy, speech therapy, physiotherapy, psychology and special needs support in Kigali, Rwanda.",
@@ -73,15 +73,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ray Rehab" },
-      { name: "description", content: "Rehabilitation, therapy and special needs support in Kigali, Rwanda." },
+      { title: "Ray International Rehab" },
+      { name: "description", content: "Ray International Rehabilitation Clinic offers rehabilitation, therapy and special needs support in Kigali, Rwanda." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Ray Rehab" },
+      { property: "og:site_name", content: "Ray International Rehab" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" },

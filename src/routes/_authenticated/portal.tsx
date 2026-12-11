@@ -1,8 +1,7 @@
 import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound, MessageSquare, Megaphone } from "lucide-react";
-import logoUrl from "@/assets/sm-logo.png";
-const logo = { url: logoUrl };
+import logo from "@/assets/ray-rehab-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useMessageAlerts, useUnreadMessages } from "@/hooks/use-message-notifications";
@@ -13,9 +12,9 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 export const Route = createFileRoute("/_authenticated/portal")({
   head: () => ({
     meta: [
-      { title: "Staff Portal | Ray Rehab" },
+      { title: "Staff Portal | Ray International Rehab" },
       { name: "description", content: "Patient records, clinical reports and administration." },
-      { property: "og:title", content: "Staff Portal" },
+      { property: "og:title", content: "Staff Portal | Ray International Rehab" },
       { property: "og:description", content: "Clinic staff workspace." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -45,10 +44,10 @@ function PortalLayout() {
     <div className="min-h-screen bg-muted/40 lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="border-b bg-sidebar lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between p-4">
-          <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="Ray Rehab" className="h-10" /></Link>
+          <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="Ray International Rehab" width={850} height={795} className="h-20 w-auto rounded-md" /></Link>
           <ThemeToggle />
         </div>
-        <div className="px-4 pb-2"><p className="text-sm font-bold text-primary">{t("Ray Rehab Clinical Workspace")}</p><p className="text-xs text-muted-foreground">{t("Patients, reports and files")}</p></div>
+        <div className="px-4 pb-2"><p className="text-sm font-bold text-primary">{t("Ray International Rehab Clinical Workspace")}</p><p className="text-xs text-muted-foreground">{t("Patients, reports and files")}</p></div>
         <div className="px-4 pb-4"><LanguageSwitcher /></div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col">
           {isTeam && links.map((l) => (

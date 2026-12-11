@@ -2,6 +2,7 @@ import { useLanguage } from "@/components/language-provider";
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
+import logo from "@/assets/ray-rehab-logo.png.asset.json";
 
 export function SiteFooter() {
   const { t } = useLanguage();
@@ -9,7 +10,8 @@ export function SiteFooter() {
     <footer className="mt-24 bg-brand-gradient text-primary-foreground dark:text-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <h3 className="text-xl font-bold">{CLINIC.name}</h3>
+          <img src={logo.url} alt={CLINIC.short} width={850} height={795} loading="lazy" className="mb-4 h-28 w-auto rounded-lg" />
+          <h3 className="text-xl font-bold">{t(CLINIC.name)}</h3>
           <p className="mt-3 text-sm opacity-85">{t(CLINIC.tagline)}</p>
         </div>
         <div className="space-y-2 text-sm">
@@ -25,7 +27,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-current/15 py-4 text-center text-xs opacity-75">
-        © {new Date().getFullYear()} {CLINIC.name}. {t("All rights reserved.")}<Link to="/auth" aria-label={t("Team access")} className="ml-3 opacity-60 hover:opacity-100">{t("Team access")}</Link>
+        © {new Date().getFullYear()} {t(CLINIC.name)}. {t("All rights reserved.")}<Link to="/auth" aria-label={t("Team access")} className="ml-3 opacity-60 hover:opacity-100">{t("Team access")}</Link>
       </div>
     </footer>
   );
