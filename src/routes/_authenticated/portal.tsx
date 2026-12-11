@@ -1,7 +1,8 @@
 import { useLanguage } from "@/components/language-provider";
 import { createFileRoute, Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import { ClipboardList, FileText, LayoutDashboard, LogOut, ShieldCheck, Users, Clock, UserRound, MessageSquare, Megaphone } from "lucide-react";
-import logo from "@/assets/ray-rehab-logo.png.asset.json";
+import logoUrl from "@/assets/ray-rehab-logo.png";
+const logo = { url: logoUrl };
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useMessageAlerts, useUnreadMessages } from "@/hooks/use-message-notifications";
@@ -44,7 +45,7 @@ function PortalLayout() {
     <div className="min-h-screen bg-muted/40 lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="border-b bg-sidebar lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between p-4">
-          <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="Ray International Rehab" width={850} height={795} className="h-20 w-auto rounded-md" /></Link>
+          <Link to="/" className="rounded-lg bg-card px-2 py-1 dark:bg-foreground"><img src={logo.url} alt="Ray International Rehab" width={699} height={540} className="h-20 w-auto rounded-md" /></Link>
           <ThemeToggle />
         </div>
         <div className="px-4 pb-2"><p className="text-sm font-bold text-primary">{t("Ray International Rehab Clinical Workspace")}</p><p className="text-xs text-muted-foreground">{t("Patients, reports and files")}</p></div>

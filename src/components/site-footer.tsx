@@ -2,7 +2,8 @@ import { useLanguage } from "@/components/language-provider";
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
-import logo from "@/assets/ray-rehab-logo.png.asset.json";
+import logoUrl from "@/assets/ray-rehab-logo.png";
+const logo = { url: logoUrl };
 
 export function SiteFooter() {
   const { t } = useLanguage();
@@ -10,7 +11,7 @@ export function SiteFooter() {
     <footer className="mt-24 bg-brand-gradient text-primary-foreground dark:text-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <img src={logo.url} alt={CLINIC.short} width={850} height={795} loading="lazy" className="mb-4 h-28 w-auto rounded-lg" />
+          <img src={logo.url} alt={CLINIC.short} width={699} height={540} loading="lazy" className="mb-4 h-28 w-auto rounded-lg" />
           <h3 className="text-xl font-bold">{t(CLINIC.name)}</h3>
           <p className="mt-3 text-sm opacity-85">{t(CLINIC.tagline)}</p>
         </div>

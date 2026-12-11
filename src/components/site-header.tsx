@@ -2,7 +2,8 @@ import { useLanguage } from "@/components/language-provider";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/ray-rehab-logo.png.asset.json";
+import logoUrl from "@/assets/ray-rehab-logo.png";
+const logo = { url: logoUrl };
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useAuth } from "@/hooks/use-auth";
@@ -24,7 +25,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4">
         <Link to="/" className="flex min-w-0 items-center gap-2 rounded-lg px-1 py-1">
-          <img src={logo.url} alt="Ray International Rehab" width={850} height={795} className="h-16 w-auto shrink-0 rounded-md" />
+          <img src={logo.url} alt="Ray International Rehab" width={699} height={540} className="h-16 w-auto shrink-0 rounded-md" />
         <span className="hidden max-w-32 text-xs font-bold sm:block leading-tight text-primary sm:max-w-40 sm:text-sm">Ray International Rehab</span>
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
