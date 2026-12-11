@@ -23,6 +23,7 @@ export type Database = {
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_email?: string | null
           alert_on_intakes?: boolean
@@ -51,6 +52,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -103,6 +105,7 @@ export type Database = {
           status: string
           support_areas: string[]
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           admin_notes?: string | null
@@ -193,6 +196,7 @@ export type Database = {
           treatment_goals: string | null
           treatment_plan: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           allergies?: string | null
@@ -253,11 +257,11 @@ export type Database = {
           id: string
           job_title: string | null
           license_number: string | null
-          photo_url: string | null
           phone: string | null
           qualifications: string | null
           specialty: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -265,7 +269,6 @@ export type Database = {
           id: string
           job_title?: string | null
           license_number?: string | null
-          photo_url?: string | null
           phone?: string | null
           qualifications?: string | null
           specialty?: string | null
@@ -277,7 +280,6 @@ export type Database = {
           id?: string
           job_title?: string | null
           license_number?: string | null
-          photo_url?: string | null
           phone?: string | null
           qualifications?: string | null
           specialty?: string | null
@@ -298,6 +300,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           admin_feedback?: string | null
           author_id?: string
@@ -345,6 +348,7 @@ export type Database = {
           id: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -375,6 +379,7 @@ export type Database = {
           recipient_id: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -397,6 +402,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
