@@ -17,4 +17,4 @@ User-agent: *
 Disallow: /auth
 Disallow: /portal
 
-Sitemap: https://sminternationalrehab.vercel.app/sitemap.xml
+Sitemap: https://carebridge-clinic-compass.lovable.app/sitemap.xml

@@ -16,9 +16,9 @@ import { saveDoctor } from "@/lib/care.functions";
 
 export const Route = createFileRoute("/_authenticated/portal/profile")({
   head: () => ({ meta: [
-    { title: "My clinical identity | Ray International Rehab" },
+    { title: "My clinical identity | Ray Rehab" },
     { name: "description", content: "Manage your clinic identity and professional qualifications." },
-    { property: "og:title", content: "Clinical identity | Ray International Rehab" },
+    { property: "og:title", content: "Clinical identity | Ray Rehab" },
     { property: "og:description", content: "Private clinician identity and qualifications." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),
@@ -86,7 +86,8 @@ function PhotoUploader({ userId, name, photoUrl }: { userId: string; name: strin
       const upd = await supabase.from("profiles").update({ photo_url: data.publicUrl }).eq("id", userId);
       if (upd.error) throw upd.error;
       const marker = "/staff-photos/";
-      if (photoUrl?.includes(marker)) await supabase.storage.from("staff-photos").remove([photoUrl.split(marker)[1]]);
+      const previousPath = photoUrl?.includes(marker) ? photoUrl.split(marker)[1] : undefined;
+      if (previousPath) await supabase.storage.from("staff-photos").remove([previousPath]);
       await qc.invalidateQueries({ queryKey: ["my-profile"] });
       await qc.invalidateQueries({ queryKey: ["profiles"] });
       toast.success("Photo saved");

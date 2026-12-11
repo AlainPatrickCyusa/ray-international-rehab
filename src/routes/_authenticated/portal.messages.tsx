@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/_authenticated/portal/messages")({
   head: () => ({
     meta: [
-      { title: "Staff Messages | Ray International Rehab" },
+      { title: "Staff Messages | Ray Rehab" },
       { name: "description", content: "Secure messaging between clinic staff." },
       { property: "og:title", content: "Staff Messages" },
       { property: "og:description", content: "Secure staff messaging." },

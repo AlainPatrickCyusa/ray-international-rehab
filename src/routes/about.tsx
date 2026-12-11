@@ -11,9 +11,9 @@ import { CLINIC } from "@/lib/clinic";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About & Founder | Ray International Rehabilitation Clinic" },
+      { title: "About & Founder | Ray Rehab" },
       { name: "description", content: "Our vision, mission and founder Mr. Samuel MBYAYINGABO, Senior Occupational Therapist." },
-      { property: "og:title", content: "About Ray International Rehabilitation Clinic" },
+      { property: "og:title", content: "About Ray Rehab" },
       { property: "og:description", content: "Meet our founder and learn about our mission in Rwanda." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -46,7 +46,7 @@ function About() {
             <p className="font-semibold text-brand-green">{t("Meet our founder")}</p>
             <h1 className="mt-2 text-4xl font-extrabold text-primary">{CLINIC.founder}</h1>
             <p className="mt-1 text-lg font-medium text-muted-foreground">{t(CLINIC.founderTitle)}</p>
-            <p className="mt-6 text-lg leading-relaxed">{t("Ray International Rehab was founded to bridge the gap in inclusive rehabilitation and mental health services in Rwanda and beyond. Under Mr. Samuel's leadership, the clinic brings together occupational therapy, speech and language therapy, physiotherapy, psychology and special needs education under one roof — so that every child, adolescent, adult and family receives coordinated, compassionate care.")}</p>
+            <p className="mt-6 text-lg leading-relaxed">{t("Ray Rehab was founded to bridge the gap in inclusive rehabilitation and mental health services in Rwanda and beyond. Under Mr. Samuel's leadership, the clinic brings together occupational therapy, speech and language therapy, physiotherapy, psychology and special needs education under one roof — so that every child, adolescent, adult and family receives coordinated, compassionate care.")}</p>
             <p className="mt-4 italic text-primary">{t("\"Together for inclusion and independence.\"")}</p>
           </div>
         </section>

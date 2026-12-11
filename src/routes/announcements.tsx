@@ -17,10 +17,10 @@ const feesPdf = { url: "/home-intervention-fees-2026-2027.pdf" };
 export const Route = createFileRoute("/announcements")({
   head: () => ({
     meta: [
-      { title: "Announcements | Ray International Rehabilitation Clinic" },
-      { name: "description", content: "Latest news, fees and notices from Ray International Rehabilitation Clinic in Kigali." },
+      { title: "Announcements | Ray Rehab" },
+      { name: "description", content: "Latest news, fees and notices from Ray Rehab in Kigali." },
       { property: "og:title", content: "Clinic Announcements" },
-      { property: "og:description", content: "News, fees and notices from Ray International Rehabilitation Clinic." },
+      { property: "og:description", content: "News, fees and notices from Ray Rehab." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
   }),

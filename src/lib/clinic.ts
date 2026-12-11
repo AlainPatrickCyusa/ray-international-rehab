@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 
 export const CLINIC = {
-  name: "Ray International Rehabilitation Clinic",
-  short: "Ray International Rehab",
+  name: "Ray Rehab",
+  short: "Ray Rehab",
   tagline: "Restoring Abilities. Inspiring Lives. Building Futures.",
   email: "sminternationalrehab@gmail.com",
   phone: "+250 795 623 240",

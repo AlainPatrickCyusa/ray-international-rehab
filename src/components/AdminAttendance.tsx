@@ -92,7 +92,8 @@ export default function AdminAttendance() {
 
   const loadRows = useCallback(async () => {
     setLoading(true);
-    const [year, month] = filterMonth.split("-").map(Number);
+    const year = Number(filterMonth.slice(0, 4));
+    const month = Number(filterMonth.slice(5, 7));
     const start = `${filterMonth}-01`;
     const end = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
 

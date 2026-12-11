@@ -59,9 +59,10 @@ export default function MyAttendance() {
       return;
     }
 
-    const [year, m] = month.split("-").map(Number);
+    const year = Number(month.slice(0, 4));
+    const monthNumber = Number(month.slice(5, 7));
     const start = `${month}-01`;
-    const end = new Date(Date.UTC(year, m, 0)).toISOString().slice(0, 10);
+    const end = new Date(Date.UTC(year, monthNumber, 0)).toISOString().slice(0, 10);
 
     // The employee_id filter is explicit, and the database policy also
     // guarantees a doctor can only ever read their own rows.

@@ -12,7 +12,7 @@ export const doctorAccountSchema = z.object({
 function tempPassword() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
   const bytes = crypto.getRandomValues(new Uint8Array(12));
-  return "SM-" + Array.from(bytes, (b) => chars[b % chars.length]).join("");
+  return "RAY-" + Array.from(bytes, (b) => chars[b % chars.length]).join("");
 }
 
 /** Admin issues login credentials to a doctor. Returns the temporary password once. */

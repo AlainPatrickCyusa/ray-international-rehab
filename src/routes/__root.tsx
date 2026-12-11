@@ -56,11 +56,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
-const SITE_URL = "https://sminternationalrehab.vercel.app";
+const SITE_URL = "https://carebridge-clinic-compass.lovable.app";
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
-  name: "Ray International Rehabilitation Clinic",
+  name: "Ray Rehab",
   url: SITE_URL,
   telephone: "+250 781 472 536",
   description: "Occupational therapy, speech therapy, physiotherapy, psychology and special needs support in Kigali, Rwanda.",
@@ -73,10 +73,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ray International Rehabilitation Clinic" },
+      { title: "Ray Rehab" },
       { name: "description", content: "Rehabilitation, therapy and special needs support in Kigali, Rwanda." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Ray International Rehabilitation Clinic" },
+      { property: "og:site_name", content: "Ray Rehab" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

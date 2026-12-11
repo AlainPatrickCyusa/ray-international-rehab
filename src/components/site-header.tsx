@@ -25,7 +25,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4">
         <Link to="/" className="flex items-center rounded-lg bg-card px-2 py-1 dark:bg-foreground">
-          <img src={logo.url} alt="Ray International Rehabilitation Clinic" className="h-12 w-auto" />
+          <img src={logo.url} alt="Ray Rehab" className="h-12 w-auto" />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
