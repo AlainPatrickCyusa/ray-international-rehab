@@ -19,8 +19,8 @@ import AdminAttendance from "@/components/AdminAttendance";
 
 export const Route = createFileRoute("/_authenticated/portal/admin")({
   head: () => ({ meta: [
-    { title: "Administration | SM-International Rehab" }, { name: "description", content: "Private clinic reports, staff identities and alert preferences." },
-    { property: "og:title", content: "Administration | SM-International Rehab" }, { property: "og:description", content: "Clinic administrator workspace." },
+    { title: "Administration | Ray International Rehab" }, { name: "description", content: "Private clinic reports, staff identities and alert preferences." },
+    { property: "og:title", content: "Administration | Ray International Rehab" }, { property: "og:description", content: "Clinic administrator workspace." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),
   component: AdminPage,

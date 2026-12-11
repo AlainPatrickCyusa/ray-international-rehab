@@ -60,7 +60,7 @@ const SITE_URL = "https://sminternationalrehab.vercel.app";
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
-  name: "SM-International Rehabilitation Clinic",
+  name: "Ray International Rehabilitation Clinic",
   url: SITE_URL,
   telephone: "+250 781 472 536",
   description: "Occupational therapy, speech therapy, physiotherapy, psychology and special needs support in Kigali, Rwanda.",
@@ -73,10 +73,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SM-International Rehabilitation Clinic" },
+      { title: "Ray International Rehabilitation Clinic" },
       { name: "description", content: "Rehabilitation, therapy and special needs support in Kigali, Rwanda." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "SM-International Rehabilitation Clinic" },
+      { property: "og:site_name", content: "Ray International Rehabilitation Clinic" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

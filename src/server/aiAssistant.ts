@@ -12,7 +12,7 @@ export async function getClinicAAResponse(userPrompt: string) {
       contents: userPrompt,
       config: {
         systemInstruction: 
-          "You are a helpful virtual assistant for SM International Rehab clinic. " +
+          "You are a helpful virtual assistant for Ray International Rehab clinic. " +
           "Answer questions about our services, clinic hours, and booking information. " +
           "Do not provide personal medical diagnoses.",
         temperature: 0.5,

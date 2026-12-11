@@ -16,9 +16,9 @@ import { saveDoctor } from "@/lib/care.functions";
 
 export const Route = createFileRoute("/_authenticated/portal/profile")({
   head: () => ({ meta: [
-    { title: "My clinical identity | SM-International Rehab" },
+    { title: "My clinical identity | Ray International Rehab" },
     { name: "description", content: "Manage your clinic identity and professional qualifications." },
-    { property: "og:title", content: "Clinical identity | SM-International Rehab" },
+    { property: "og:title", content: "Clinical identity | Ray International Rehab" },
     { property: "og:description", content: "Private clinician identity and qualifications." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),

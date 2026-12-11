@@ -16,8 +16,8 @@ import { draftReportSchema, sendReportSchema } from "@/lib/report-schema";
 
 export const Route = createFileRoute("/_authenticated/portal/reports")({
   head: () => ({ meta: [
-    { title: "Clinical reports | SM-International Rehab" }, { name: "description", content: "Draft and submit private clinical reports for administrator review." },
-    { property: "og:title", content: "Clinical reports | SM-International Rehab" }, { property: "og:description", content: "Staff reports, drafts and administrator feedback." },
+    { title: "Clinical reports | Ray International Rehab" }, { name: "description", content: "Draft and submit private clinical reports for administrator review." },
+    { property: "og:title", content: "Clinical reports | Ray International Rehab" }, { property: "og:description", content: "Staff reports, drafts and administrator feedback." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),
   component: ReportsPage,

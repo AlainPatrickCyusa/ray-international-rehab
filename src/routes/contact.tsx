@@ -16,10 +16,10 @@ import { CLINIC, SUPPORT_AREAS } from "@/lib/clinic";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Book an Appointment | SM-International Rehabilitation Clinic" },
+      { title: "Book an Appointment | Ray International Rehabilitation Clinic" },
       { name: "description", content: "Complete our online contact and intake form to request rehabilitation services in Kigali." },
       { property: "og:title", content: "Contact & Intake Form" },
-      { property: "og:description", content: "Request an appointment with SM-International Rehabilitation Clinic." },
+      { property: "og:description", content: "Request an appointment with Ray International Rehabilitation Clinic." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
   }),

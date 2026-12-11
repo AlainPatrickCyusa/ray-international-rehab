@@ -9,8 +9,8 @@ import MyAttendance from "@/components/MyAttendance";
 
 export const Route = createFileRoute("/_authenticated/portal/")({
   head: () => ({ meta: [
-    { title: "Clinic overview | SM-International Rehab" }, { name: "description", content: "Private clinic activity and staff workspace." },
-    { property: "og:title", content: "Clinic overview | SM-International Rehab" }, { property: "og:description", content: "Patient records and clinical reports overview." },
+    { title: "Clinic overview | Ray International Rehab" }, { name: "description", content: "Private clinic activity and staff workspace." },
+    { property: "og:title", content: "Clinic overview | Ray International Rehab" }, { property: "og:description", content: "Patient records and clinical reports overview." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),
   component: Overview,

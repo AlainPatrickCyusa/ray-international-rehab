@@ -1,4 +1,4 @@
--- SM-International Rehabilitation Clinic: complete database setup.
+-- Ray International Rehabilitation Clinic: complete database setup.
 -- Run once on a fresh Postgres/Supabase project (SQL editor or psql).
 
 -- ===== drizzle/migrations/0000_migration.sql =====

@@ -50,7 +50,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Brand: SM navy blue + SM green (from logo) */
+/* Brand: Ray navy blue + Ray green (from logo) */
 :root {
   --radius: 0.75rem;
   --background: oklch(0.985 0.006 250);

@@ -14,7 +14,7 @@ import { redeemStaffCode } from "@/lib/staff-codes.functions";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Doctor Sign In | SM-International Rehabilitation Clinic" },
+      { title: "Doctor Sign In | Ray International Rehabilitation Clinic" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Secure sign in for clinic staff, therapists and administrators." },
       { property: "og:title", content: "Staff Login" },

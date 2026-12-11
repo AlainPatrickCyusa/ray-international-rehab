@@ -20,9 +20,9 @@ import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/portal/patients")({
   head: () => ({ meta: [
-    { title: "Patient care records | SM-International Rehab" },
+    { title: "Patient care records | Ray International Rehab" },
     { name: "description", content: "Private patient diagnoses, treatments and medical documents." },
-    { property: "og:title", content: "Patient care records | SM-International Rehab" },
+    { property: "og:title", content: "Patient care records | Ray International Rehab" },
     { property: "og:description", content: "Secure clinic patient care workspace." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),
