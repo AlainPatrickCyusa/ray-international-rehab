@@ -12,3 +12,4 @@
 - Doctor identity is editable independently of team approval; clinical records and private patient documents require team access enforced by database policies.
 - Medical uploads use a private patient-documents bucket with patient-ID folders and temporary signed download links; never expose public patient document URLs.
 - Website language is provided by a shared React language context and static translation catalog; translate display labels only, never stored identifiers or patient-authored clinical content.
+- Public announcement attachments use a server function accepting only an announcement ID, authorizing the stored path through public row visibility before issuing a short-lived signed link; direct storage reads stay administrator-only to protect unpublished uploads.

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -12,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { LinkifiedText, extractLinks, toHref } from "@/components/linkified-text";
+import { getAnnouncementFile } from "@/lib/announcement-files.functions";
 const feesPdf = { url: "/home-intervention-fees-2026-2027.pdf" };
 
 export const Route = createFileRoute("/announcements")({
@@ -29,14 +31,16 @@ export const Route = createFileRoute("/announcements")({
 
 const STORAGE = "storage:";
 
-function useFileUrl(url: string | null) {
+function useFileUrl(id: string, url: string | null) {
+  const getFile = useServerFn(getAnnouncementFile);
   return useQuery({
-    queryKey: ["announcement-file", url],
+    queryKey: ["announcement-file", id, url],
     enabled: !!url,
+    staleTime: 240_000,
+    refetchInterval: 240_000,
     queryFn: async () => {
-      if (!url!.startsWith(STORAGE)) return url;
-      const { data } = await supabase.storage.from("announcements").createSignedUrl(url!.slice(STORAGE.length), 3600);
-      return data?.signedUrl ?? null;
+      if (!url?.startsWith(STORAGE)) return url;
+      return getFile({ data: { id } });
     },
   });
 }
@@ -45,7 +49,7 @@ type Row = { id: string; created_at: string; title: string; body: string | null;
 
 function Card({ a, isAdmin, onDelete }: { a: Row; isAdmin: boolean; onDelete: (a: Row) => void }) {
   const { t } = useLanguage();
-  const { data: src } = useFileUrl(a.file_url);
+  const { data: src } = useFileUrl(a.id, a.file_url);
   const links = extractLinks(a.body);
   return (
     <article className="overflow-hidden rounded-2xl border bg-card">
