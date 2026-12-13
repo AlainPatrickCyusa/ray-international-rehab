@@ -1,4 +1,6 @@
 # Remaining work
+- [x] Fix missing profile-photo field errors and refresh generated database types; all 20 tests pass.
+- [ ] Enable staff photo uploads (blocked: workspace does not allow the public storage required by current photo controls).
 - [x] Replace founder lab coat with a realistic suit.
 - [x] Improve separate doctor login and preserve approved-staff workspace.
 - [x] Add English, French and Kinyarwanda language switching across the website.

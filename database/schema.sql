@@ -193,3 +193,6 @@ CREATE POLICY "author deletes own drafts" ON public.reports FOR DELETE TO authen
   USING (author_id = auth.uid() AND status = 'draft');
 -- ===== Private storage bucket for patient documents =====
 INSERT INTO storage.buckets (id, name, public) VALUES ('patient-documents','patient-documents', false) ON CONFLICT (id) DO NOTHING;
+
+-- Staff profile photo address used by the existing identity and admin pages.
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS photo_url text;

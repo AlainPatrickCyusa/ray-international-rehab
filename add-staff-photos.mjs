@@ -15,11 +15,8 @@ function patch(file, steps) {
   return true;
 }
 
-// 1) types
-patch("src/integrations/supabase/types.ts", [
-  ["license_number: string | null", "license_number: string | null\n          photo_url: string | null"],
-  ["license_number?: string | null", "license_number?: string | null\n          photo_url?: string | null", true],
-]);
+// Apply the staff_profile_photos database migration first. Generated database
+// types are maintained by platform tools, never patched by this script.
 
 // 2) my clinical identity page: each member uploads their own photo
 const uploader = String.raw`

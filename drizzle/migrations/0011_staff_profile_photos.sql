@@ -1,0 +1,4 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS photo_url text;
+CREATE POLICY "users view own staff photo files" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'staff-photos' AND (storage.foldername(name))[1] = (select auth.uid())::text);
+CREATE POLICY "users upload own staff photo files" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'staff-photos' AND (storage.foldername(name))[1] = (select auth.uid())::text);
+CREATE POLICY "users delete own staff photo files" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'staff-photos' AND (storage.foldername(name))[1] = (select auth.uid())::text);

@@ -78,6 +78,13 @@
       "when": 1796986775106,
       "tag": "0010_restrict_direct_announcement_file_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797154552393,
+      "tag": "0011_staff_profile_photos",
+      "breakpoints": true
     }
   ]
 }
