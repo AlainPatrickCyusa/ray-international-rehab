@@ -7,3 +7,5 @@
 5. Configure auth redirect URLs for your domain (`/auth`, `/reset-password`, `/portal`).
 6. Email alerts use Lovable's email service; when self-hosting, replace it with your own provider.
 7. Grant the first admin: `insert into user_roles (user_id, role) values ('<your user id>', 'admin');`
+
+On Netlify, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are used for both the build and the server. When no `VITE_SUPABASE_*` settings are provided, the build uses that public pair for the browser. Server-only operations use `SUPABASE_SECRET_KEY` or `SUPABASE_SERVICE_ROLE_KEY`; never prefix either with `VITE_`.
