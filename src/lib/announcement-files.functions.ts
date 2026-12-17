@@ -7,8 +7,10 @@ export const getAnnouncementFile = createServerFn({ method: "GET" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
     const { resolveAnnouncementFile } = await import("./announcement-files.server");
-    const key = process.env["SUPABASE_ANON_KEY"]!;
-    const publicClient = createClient(process.env["SUPABASE_URL"]!, key, {
+    const url = process.env["SUPABASE_URL"];
+    const key = process.env["SUPABASE_ANON_KEY"] || process.env["SUPABASE_PUBLISHABLE_KEY"];
+    if (!url || !key) throw new Error("Attachment unavailable");
+    const publicClient = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
       global: { fetch: (input, init) => {
         const headers = new Headers(init?.headers);
